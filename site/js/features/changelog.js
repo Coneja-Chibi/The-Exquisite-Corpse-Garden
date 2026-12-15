@@ -48,7 +48,7 @@ export async function mountChangelog(main,preset,signal){
       return `<div class="quest-diff">${['before','after'].map((side,i)=>`<section class="quest-side ${i?'plus':'minus'}"><header><b aria-hidden="true">${i?'+':'−'}</b><div>${i?'AFTER':'BEFORE'}<small>${h(label(i?state.to:state.from))}</small></div></header>${technicalField?`<pre>${h(technicalField[side]??'Not present in this version.')}</pre>`:`<div class="quest-explanation"><p>${h(entry[side])}</p></div>`}</section>`).join('')}</div>`;
     }
     function render(resetScroll=false){
-      if(!availableVersions().length){root.innerHTML=editionPicker()+`<div class="quest-shell quest-empty"><h1 id="page-title" tabindex="-1">${frontends.find(x=>x.id===state.edition).name} (${state.edition.toUpperCase()})</h1><p>No release files have been added for this edition yet.</p><a href="#/plant/${h(preset.id)}">Back to Egregore</a></div>`;root.querySelector('[data-edition]').focus({preventScroll:true});return;}
+      if(!availableVersions().length){root.innerHTML=editionPicker()+`<div class="quest-shell quest-empty"><h1 id="page-title" tabindex="-1">${frontends.find(x=>x.id===state.edition).name} (${state.edition.toUpperCase()})</h1><p>No release files have been added for this edition yet.</p><a href="#/plant/${h(preset.id)}">Back to ${h(preset.name)}</a></div>`;root.querySelector('[data-edition]').focus({preventScroll:true});return;}
       const previous=root.querySelector('.quest-notices'),scrollTop=previous?.scrollTop||0,scrollLeft=previous?.scrollLeft||0;
       const active=document.activeElement,focusKey=['entry','kind','version','action','edition'].find(k=>active?.hasAttribute('data-'+k));
       const focusValue=focusKey?active.getAttribute('data-'+focusKey):null;

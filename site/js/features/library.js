@@ -28,7 +28,7 @@ export function createLibrary(root, preset, { signal, modal, customization }) {
   }
   function gallery() {
     const item = preset.gallery[galleryIndex];
-    panel.innerHTML = `<div class="gallery-layout"><aside class="panel"><p class="eyebrow">REAL PRESET SCREENSHOTS</p><h3>In the wild</h3><div class="gallery-choices">${preset.gallery.map((image, i) => `<button data-gallery="${i}" aria-pressed="${i === galleryIndex}">${h(image.title)}</button>`).join('')}</div><p class="fine">From the repository's Egregore gallery. These are output and editor examples, not generated previews.</p></aside><figure class="panel gallery-figure"><figcaption>${h(item.title)}</figcaption><button data-enlarge="${galleryIndex}" aria-label="Enlarge ${h(item.title)}"><img src="${h(item.url)}" alt="${h(item.alt)}" loading="lazy" decoding="async"></button><span class="fine">Select the image to enlarge it.</span></figure></div>`;
+    panel.innerHTML = `<div class="gallery-layout"><aside class="panel"><p class="eyebrow">REAL PRESET SCREENSHOTS</p><h3>In the wild</h3><div class="gallery-choices">${preset.gallery.map((image, i) => `<button data-gallery="${i}" aria-pressed="${i === galleryIndex}">${h(image.title)}</button>`).join('')}</div><p class="fine">Output and editor screenshots from earlier versions.</p></aside><figure class="panel gallery-figure"><figcaption>${h(item.title)}</figcaption><button data-enlarge="${galleryIndex}" aria-label="Enlarge ${h(item.title)}"><img src="${h(item.url)}" alt="${h(item.alt)}" loading="lazy" decoding="async"></button><span class="fine">Select the image to enlarge it.</span></figure></div>`;
   }
   function showPrompts() {
     const { html, count } = originalBlocks(prompts, query);

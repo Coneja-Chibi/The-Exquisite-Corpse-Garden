@@ -29,7 +29,7 @@ async function start() {
     )
     .join(
       "",
-    )}<label>Packet illustration<select name="sprite">${preset.seedArt ? '<option value="egregore-seeds">Egregore seeds</option>' : ""}<option value="flower">Egregore flower</option><option value="bud">Flower bud</option><option value="sprout">Little sprout</option></select></label><button class="pixel-button" type="button" id="save-packet">Save choices</button>`;
+    )}<label>Packet illustration<select name="sprite">${preset.seedArt ? '<option value="egregore-seeds">Preset artwork</option>' : ""}<option value="flower">Garden flower</option><option value="bud">Flower bud</option><option value="sprout">Little sprout</option></select></label><button class="pixel-button" type="button" id="save-packet">Save choices</button>`;
   let selection;
   const update = () => {
     selection = Object.fromEntries(new FormData(controls));

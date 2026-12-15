@@ -35,7 +35,9 @@ for (const { meta, preset, regex, entry, prompts, displayPreviews } of entries) 
   const editionSources=await buildEditions(root,output,meta,entry,preset,regex);
   if(meta.changelogUrl)await buildChangelog(root,output,editionSources);
   if (meta.socialImage) {
-    const pageUrl = `${siteUrl}${meta.id}.html`;
+    const shareSlug = meta.shareSlug ?? meta.id;
+    if (!/^[a-z][a-z0-9-]*$/.test(shareSlug)) throw Error("Invalid share slug");
+    const pageUrl = `${siteUrl}${shareSlug}.html`;
     const imageUrl = `${siteUrl}${meta.socialImage}`;
     const title = `${meta.name} | The Exquisite Corpse Garden`;
     const description = `${meta.tagline} ${meta.description}`;
@@ -50,8 +52,10 @@ for (const { meta, preset, regex, entry, prompts, displayPreviews } of entries) 
       .replace(/(<meta\s+name="description"\s+content=")[^"]*/, `$1${escapeHtml(description)}`)
       .replace(/(<link\s+rel="canonical"\s+href=")[^"]*/, `$1${pageUrl}`)
       .replace('<body>', `<body data-entry-route="plant/${meta.id}">`)
-      .replace('</head>', `<meta property="og:image:alt" content="${escapeHtml(meta.name)}: a three-eyed flower in a greenhouse at dusk" />\n<meta name="twitter:image" content="${imageUrl}" />\n</head>`);
-    await writeFile(path.join(output, `${meta.id}.html`), page);
+      .replace('</head>', `<meta property="og:image:alt" content="${escapeHtml(meta.socialImageAlt)}" />\n<meta name="twitter:image" content="${imageUrl}" />\n</head>`);
+    for (const slug of new Set([shareSlug, meta.id])) {
+      await writeFile(path.join(output, `${slug}.html`), page);
+    }
   }
   await writeFile(path.join(output, entry.downloads.preset.url), preset);
   await writeFile(path.join(output, entry.downloads.regex.url), regex);

@@ -10,7 +10,9 @@ Exquisite Corpse is my new experimental preset series! Unlike my more thematical
 
 :thread: Each Grave Plot is its own little universe, without necessarily having an overarching theme. Depending on what works and what shakes out, some might eventually grow into their own fully themed presets that get my full love and attention.
 
-## Egregore Features:
+## Parasocial
+
+Parasocial was previously called Egregore. Both SillyTavern and RoleCall are on Plot 2.0.
 
 - :eye: **The Board:** Select three literary personalities and a collective disposition. One becomes dominant each turn, creating contrasting creative perspectives. (Yes, it is modeled after the Board from Control.)
 - :performing_arts: **Greek Chorus:** NPCs have independent occupations, interests and weighted attention. Being present doesn't mean they care. (A problem I noticed when using Gemini.)
@@ -64,7 +66,7 @@ The website customizer currently edits the ST edition.
 
 ## Website preview and setup
 
-Share Egregore with https://coneja-chibi.github.io/The-Exquisite-Corpse-Garden/egregore.html for its greenhouse artwork and preset-specific link preview. The build derives this entry page from the shared site template and `content/presets.mjs`; existing hash links continue to work.
+Share Parasocial with https://coneja-chibi.github.io/The-Exquisite-Corpse-Garden/parasocial.html for its greenhouse artwork and preset-specific link preview. The build derives this entry page from the shared site template and `content/presets.mjs`; existing hash links continue to work.
 
 The packet customizer presents one source category per page, with a short guide for each. Category guides live in `content/setup-introductions.mjs`; individual option explanations live in `content/option-explanations.mjs`.
 
