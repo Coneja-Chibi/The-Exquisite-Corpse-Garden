@@ -22,7 +22,7 @@ export default [
     socialImage: "assets/parasocial-cover.png",
     socialImageAlt: "Lit rooms in a pixel-art townhouse and conservatory at dusk",
     plot: "2.0",
-    sprite: "flower",
+    sprite: "watcher-hellebore",
     seedIcon: "assets/parasocial-window.png",
     seedArt: "assets/parasocial-window.png",
     source: "editions/st/plot-2.0.json",

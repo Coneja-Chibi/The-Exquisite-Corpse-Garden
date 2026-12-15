@@ -8,6 +8,7 @@ export const escapeHtml = (value) =>
   );
 const sprites = new Set([
   'flower',
+  'watcher-hellebore',
   'bud',
   'sprout',
   'packet',

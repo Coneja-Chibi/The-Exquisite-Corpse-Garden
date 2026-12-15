@@ -157,6 +157,9 @@
 .flower {
   background-position: 0 0;
 }
+.watcher-hellebore {
+  background: url("../assets/parasocial-hellebore.png") center/contain no-repeat;
+}
 .bud {
   background-position: 33.333% 0;
 }
