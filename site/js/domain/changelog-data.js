@@ -20,7 +20,7 @@ export function decodeChangelog(data){
     object(v,['id','label','date','status','url','edition']);id(v.id);string(v.label,100);string(v.status,100);
     if(!['st','rc',null].includes(v.edition))fail();
     if(!/^\d{4}-\d{2}-\d{2}$/.test(v.date)||versions.has(v.id))fail();
-    if(v.url!==null&&!/^https:\/\/github\.com\/Coneja-Chibi\/The-Corpse-Garden\/tree\/[a-f0-9]{40}$/.test(v.url))fail();
+    if(v.url!==null&&!/^https:\/\/github\.com\/Coneja-Chibi\/The-Exquisite-Corpse-Garden\/tree\/[a-f0-9]{40}$/.test(v.url))fail();
     versions.add(v.id);
   }
   for(const a of data.artwork){

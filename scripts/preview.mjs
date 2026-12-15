@@ -36,5 +36,5 @@ const server = http.createServer(async (req, res) => {
   }
 });
 server.listen(8770, '127.0.0.1', () =>
-  console.log('The Corpse Garden: http://127.0.0.1:8770/'),
+  console.log('The Exquisite Corpse Garden: http://127.0.0.1:8770/'),
 );

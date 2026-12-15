@@ -1,4 +1,4 @@
-# The Corpse Garden
+# The Exquisite Corpse Garden
 
 For anyone using Gemini 4 right now who would like to try a new preset; test drive something I've been working on. (You can use it for other models too but I haven't tested that so good luck!)
 
@@ -44,27 +44,27 @@ Both editions are on **Plot 2.0**. Each uses its frontend's own memory tools.
 - [Plot 2.0 ST preset with bundled display regex](editions/st/plot-2.0.json)
 - [Plot 2.0 ST Quick Replies for memory and the dashboard](editions/st/plot-2.0-quick-replies.json)
 - [Plot 2.0 ST standalone regex for manual installs](editions/st/plot-2.0-regex.json)
-- [SillyTavern setup guide](https://coneja-chibi.github.io/The-Corpse-Garden/#/guide/st)
+- [SillyTavern setup guide](https://coneja-chibi.github.io/The-Exquisite-Corpse-Garden/#/guide/st)
 
 **RoleCall (RC)**
 
 - [Plot 2.0 RC preset](editions/rc/plot-2.0.json)
 - [Plot 2.0 RC companion display](editions/rc/plot-2.0-regex.json)
-- [RoleCall setup guide](https://coneja-chibi.github.io/The-Corpse-Garden/#/guide/rc)
+- [RoleCall setup guide](https://coneja-chibi.github.io/The-Exquisite-Corpse-Garden/#/guide/rc)
 
-Both editions include Events & Claims and Consequence Integrity. RC resolves saved evidence references through its own memory tools. Plot 2.0 retires Exquisite Corpse, Semantic Collision, and Creative Contrast. See the [change journal](https://coneja-chibi.github.io/The-Corpse-Garden/#/changes/egregore) for prompt-by-prompt changes and upgrade notes.
+Both editions include Events & Claims and Consequence Integrity. RC resolves saved evidence references through its own memory tools. Plot 2.0 retires Exquisite Corpse, Semantic Collision, and Creative Contrast. See the [change journal](https://coneja-chibi.github.io/The-Exquisite-Corpse-Garden/#/changes/egregore) for prompt-by-prompt changes and upgrade notes.
 
 The RC edition keeps story notes between replies. Events & Claims separates what
 happened from what someone alleges, with time, causes and available evidence.
 Read or correct the notes in Prompting > Macros. The model can still make mistakes.
 
-Use the [RC quick start](https://coneja-chibi.github.io/The-Corpse-Garden/#/guide/rc)
-or [compare releases on the quest board](https://coneja-chibi.github.io/The-Corpse-Garden/#/changes/egregore).
+Use the [RC quick start](https://coneja-chibi.github.io/The-Exquisite-Corpse-Garden/#/guide/rc)
+or [compare releases on the quest board](https://coneja-chibi.github.io/The-Exquisite-Corpse-Garden/#/changes/egregore).
 The website customizer currently edits the ST edition.
 
 ## Website preview and setup
 
-Share Egregore with https://coneja-chibi.github.io/The-Corpse-Garden/egregore.html for its greenhouse artwork and preset-specific link preview. The build derives this entry page from the shared site template and `content/presets.mjs`; existing hash links continue to work.
+Share Egregore with https://coneja-chibi.github.io/The-Exquisite-Corpse-Garden/egregore.html for its greenhouse artwork and preset-specific link preview. The build derives this entry page from the shared site template and `content/presets.mjs`; existing hash links continue to work.
 
 The packet customizer presents one source category per page, with a short guide for each. Category guides live in `content/setup-introductions.mjs`; individual option explanations live in `content/option-explanations.mjs`.
 

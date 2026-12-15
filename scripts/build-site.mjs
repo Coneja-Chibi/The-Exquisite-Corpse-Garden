@@ -28,7 +28,7 @@ await rm(output, { recursive: true, force: true });
 await mkdir(output, { recursive: true });
 await cp(path.join(root, 'site'), output, { recursive: true });
 const pageTemplate = await readFile(path.join(root, 'site/index.html'), 'utf8');
-const siteUrl = 'https://coneja-chibi.github.io/The-Corpse-Garden/';
+const siteUrl = 'https://coneja-chibi.github.io/The-Exquisite-Corpse-Garden/';
 for (const dir of ['data', 'downloads', 'gallery'])
   await mkdir(path.join(output, dir), { recursive: true });
 for (const { meta, preset, regex, entry, prompts, displayPreviews } of entries) {
@@ -37,7 +37,7 @@ for (const { meta, preset, regex, entry, prompts, displayPreviews } of entries) 
   if (meta.socialImage) {
     const pageUrl = `${siteUrl}${meta.id}.html`;
     const imageUrl = `${siteUrl}${meta.socialImage}`;
-    const title = `${meta.name} | The Corpse Garden`;
+    const title = `${meta.name} | The Exquisite Corpse Garden`;
     const description = `${meta.tagline} ${meta.description}`;
     const values = {
       'og:title': title, 'og:description': description,

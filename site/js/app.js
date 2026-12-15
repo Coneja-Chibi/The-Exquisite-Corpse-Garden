@@ -66,12 +66,12 @@ function render() {
   current = route;
   document.title =
     route.type === "plant" || route.type === "changes"
-      ? `${preset.name}${route.type === "changes" ? " changelog" : ""} | The Corpse Garden`
+      ? `${preset.name}${route.type === "changes" ? " changelog" : ""} | The Exquisite Corpse Garden`
       : route.type === "guide"
-        ? `${route.edition==='rc'?'RoleCall':'SillyTavern'} setup guide | The Corpse Garden`
+        ? `${route.edition==='rc'?'RoleCall':'SillyTavern'} setup guide | The Exquisite Corpse Garden`
         : route.type === "about"
-          ? "About the presets | The Corpse Garden"
-          : "The Corpse Garden | Peculiar little presets";
+          ? "About the presets | The Exquisite Corpse Garden"
+          : "The Exquisite Corpse Garden | Peculiar little presets";
   requestAnimationFrame(() => {
     window.scrollTo({
       top: route.type === "garden" ? gardenScroll : 0,
