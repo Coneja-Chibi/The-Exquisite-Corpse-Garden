@@ -27,7 +27,7 @@ export default [
     seedArt: "assets/parasocial-window.png",
     source: "editions/st/plot-2.0.json",
     regexSource: "editions/st/plot-2.0-regex.json",
-    tagline: "Everyone has a life of their own.",
+    tagline: "A curious collective.",
     description:
       "Three literary personalities. Characters with minds of their own. Secrets that stay where they belong. An experiment in letting the story answer back.",
     testedOn: ["Gemini 4", "DeepSeek 4", "Claude Opus 4.6-5.5"],
