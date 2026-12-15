@@ -12,7 +12,7 @@ export default [
       plot: "2.0",
       ingredients: roleCallIngredients,
       source: "editions/rc/plot-2.0.json",
-      regexSource: "editions/rc/plot-2.0-regex.json",
+      regexSource: "editions/rc/plot-2.0-regex-refresh.json",
       description: "Keeps story notes between replies, including secrets, people, beliefs and unfinished threads. Read or correct them in RoleCall’s Macros tab.",
       guideUrl: "#/guide/rc",
     }],

@@ -6,7 +6,7 @@ import greenhouse from "./views/greenhouse.js";
 import guide from "./views/guide.js";
 import rolecallGuide from "./views/rolecall-guide.js";
 import about from "./views/about.js";
-import { mountCustomizer } from "./features/customizer.js";
+import { mountPacketEditions } from "./features/customizer.js";
 import { boardDisplay } from "./domain/board.js";
 import { createLibrary } from "./features/library.js";
 import { createModal } from "./features/modal.js";
@@ -54,14 +54,14 @@ function render() {
     main.innerHTML = changelog(preset);
     mountChangelog(main, preset, controller.signal);
   } else if (route.type === "plant") {
-    if (!customizations.has(preset.id)) customizations.set(preset.id, {});
+    if (!customizations.has(preset.id)) customizations.set(preset.id, new Map(preset.editions.map(edition => [edition.id, {}])));
     main.innerHTML = greenhouse(preset, boardDisplay(preset));
     mountGreenhouse(main, controller.signal);
     const state = customizations.get(preset.id);
     const library = createLibrary(main, preset, {
-      signal: controller.signal, modal, customization: state,
+      signal: controller.signal, modal, customization: state.get(preset.edition),
     });
-    mountCustomizer(main, preset, state, controller.signal, library.refreshChoices, modal);
+    mountPacketEditions(main, preset, state, controller.signal, library.refreshChoices, modal);
   } else main.innerHTML = noticeMarkup("This plot is unmarked.");
   current = route;
   document.title =

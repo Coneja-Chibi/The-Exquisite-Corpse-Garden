@@ -7,18 +7,7 @@ import { addTokenCounts } from "./token-counts.mjs";
 
 const cleanName = (name) => name.replace(/^[^\p{L}\p{N}]+/u, "").trim();
 const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
-export function derivePreset(meta, presetBytes, regexBytes) {
-  if (!/^[a-z][a-z0-9-]*$/.test(meta.id)) throw Error("Invalid preset slug");
-  const preset = JSON.parse(presetBytes.toString("utf8"));
-  const regex = JSON.parse(regexBytes.toString("utf8"));
-  if (
-    !Array.isArray(preset.prompts) ||
-    !Array.isArray(preset.prompt_order) ||
-    !Array.isArray(regex)
-  )
-    throw Error("Invalid preset or regex collection");
-  if (preset.prompts.length > 2000 || regex.length > 2000)
-    throw Error("Source collection exceeds supported size");
+export function derivePromptCatalogue(preset, id, regex) {
   const order = preset.prompt_order.find(
     (o) => o.character_id === 100001,
   )?.order;
@@ -45,12 +34,12 @@ export function derivePreset(meta, presetBytes, regexBytes) {
     }
     if (kind === "group") group = cleanName(p.name.slice(1, -1));
     let displayExample = null;
-    if (explanations[p.identifier]) {
+    if (regex && explanations[p.identifier]) {
       const example = optionDisplayExample(p, regex);
       if (example) {
         if (!/^[a-zA-Z0-9_-]+$/.test(p.identifier)) throw Error("Unsafe display preview identifier.");
         const previewHtml = displayDocument(example.html);
-        const url = `previews/${meta.id}/${p.identifier}-${hash(previewHtml)}.html`;
+        const url = `previews/${id}/${p.identifier}-${hash(previewHtml)}.html`;
         displayExample = { raw: example.raw, url };
         displayPreviews.push({ url, html: previewHtml });
       }
@@ -70,6 +59,21 @@ export function derivePreset(meta, presetBytes, regexBytes) {
       displayExample,
     };
   });
+  return { prompts, displayPreviews };
+}
+export function derivePreset(meta, presetBytes, regexBytes) {
+  if (!/^[a-z][a-z0-9-]*$/.test(meta.id)) throw Error("Invalid preset slug");
+  const preset = JSON.parse(presetBytes.toString("utf8"));
+  const regex = JSON.parse(regexBytes.toString("utf8"));
+  if (
+    !Array.isArray(preset.prompts) ||
+    !Array.isArray(preset.prompt_order) ||
+    !Array.isArray(regex)
+  )
+    throw Error("Invalid preset or regex collection");
+  if (preset.prompts.length > 2000 || regex.length > 2000)
+    throw Error("Source collection exceeds supported size");
+  const { prompts, displayPreviews } = derivePromptCatalogue(preset, meta.id, regex);
   const personalities = prompts
     .filter((p) =>
       /^mq_board_(patient|adversary|absurdist|naturalist|romantic|machinist|heretic|archivist|opportunist|fatalist|voyeur|humanist)$/.test(

@@ -1,29 +1,53 @@
 import { loadCustomization } from "./customization-source.js";
 import { customizerView } from "../components/customizer.js";
 import { boardDisplay } from "../domain/board.js";
+import { frontends } from "../domain/frontends.js";
 
-export function mountCustomizer(root, preset, state, signal, onChange = () => {}, modal) {
+export function mountPacketEditions(root, preset, states, signal, onChange, modal) {
+  const buttons = [...root.querySelectorAll("[data-edition-toggle]")];
+  const drawers = new Map(preset.editions.map(edition => {
+    const frontend = frontends.find(item => item.id === edition.id);
+    const drawer = root.querySelector(`#packet-${edition.id}`);
+    const state = states.get(edition.id);
+    const sync = () => {
+      const display = boardDisplay(preset, state.model ? id => state.model.selected(id) : undefined);
+      root.querySelector(".mix-status").textContent = display.names.join(" + ") || "Choose three minds in the Board section.";
+      root.querySelector(".disposition-status").textContent = display.dispositionName;
+    };
+    if (edition.sourceUrl) mountCustomizer(drawer, {...edition, name: preset.name}, frontend, state, signal, () => {
+      if (!drawer.hidden) sync();
+      if (edition.id === preset.edition) onChange();
+    }, modal);
+    return [edition.id, {drawer, sync}];
+  }));
+  for (const button of buttons) button.addEventListener("click", () => {
+    const willOpen = button.getAttribute("aria-expanded") === "false";
+    for (const item of buttons) {
+      const open = item === button && willOpen;
+      item.setAttribute("aria-expanded", String(open));
+      const target = drawers.get(item.dataset.editionToggle);
+      if (!target) continue;
+      target.drawer.hidden = !open;
+      if (open) target.sync();
+    }
+    if (!willOpen) drawers.get(preset.edition)?.sync();
+  }, { signal });
+}
+
+function mountCustomizer(root, preset, frontend, state, signal, onChange, modal) {
   const panel = root.querySelector("[data-customizer]");
   const revision = (state.revision = (state.revision || 0) + 1);
   const current = () => !signal.aborted && state.revision === revision;
   let loading = false;
-  const sync = () => {
-    if (!state.model) return;
-    const display = boardDisplay(preset, (id) => state.model.selected(id));
-    root.querySelector(".mix-status").textContent =
-      display.names.join(" + ") || "Choose three minds in the Board section.";
-    root.querySelector(".disposition-status").textContent =
-      display.dispositionName;
-  };
   const draw = () => {
     panel.dataset.active = state.active ? "true" : "false";
-    panel.innerHTML = customizerView(state);
-    sync();
+    panel.hidden = !state.active;
+    panel.innerHTML = customizerView(state, frontend);
     onChange();
   };
   const focusStep = () => {
     panel
-      .querySelector("#customizer-step-title")
+      .querySelector("[data-customizer-step-title]")
       ?.focus({ preventScroll: true });
     panel.scrollIntoView({ block: "start", behavior: "instant" });
   };
@@ -43,7 +67,7 @@ export function mountCustomizer(root, preset, state, signal, onChange = () => {}
       await loadCustomization(preset, state, signal);
       if (!current()) return;
       draw();
-      focusStep();
+      if (!root.hidden) focusStep();
     } catch (error) {
       if (current()) {
         state.error = error.message;
@@ -99,7 +123,7 @@ export function mountCustomizer(root, preset, state, signal, onChange = () => {}
           );
           const link = document.createElement("a");
           link.href = url;
-          link.download = `${preset.id}-custom.json`;
+          link.download = `${preset.name} - Plot ${preset.plot} - ${frontend.short} Custom.json`;
           link.click();
           setTimeout(() => URL.revokeObjectURL(url), 1000);
           state.error = null;
@@ -141,5 +165,4 @@ export function mountCustomizer(root, preset, state, signal, onChange = () => {}
     },
     { signal },
   );
-  if (state.active && !state.model) start();
 }

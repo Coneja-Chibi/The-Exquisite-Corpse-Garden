@@ -14,13 +14,13 @@ test('ST and enhanced RC keep independent byte-identical downloads and metadata'
   const root=fileURLToPath(new URL('../',import.meta.url)),meta=definitions[0];
   const output=await mkdtemp(path.join(tmpdir(),'egregore-editions-'));
   const [preset,regex,quickReplies,rcPreset,rcRegex]=await Promise.all([meta.source,meta.regexSource,meta.quickRepliesSource,meta.additionalEditions[0].source,meta.additionalEditions[0].regexSource].map(file=>readFile(path.join(root,file))));
-  const entry={name:meta.name,plot:meta.plot,edition:'st',promptCount:149,regexCount:475,downloads:{preset:{url:'downloads/egregore.json',bytes:preset.length},regex:{url:'downloads/egregore-regex.json',bytes:regex.length}}};
+  const entry={name:meta.name,plot:meta.plot,edition:'st',sourceUrl:'data/st-prompts.json',promptCount:149,regexCount:475,downloads:{preset:{url:'downloads/egregore.json',bytes:preset.length},regex:{url:'downloads/egregore-regex.json',bytes:regex.length}}};
   try{
     await mkdir(path.join(output,'downloads'));
     const sources=await buildEditions(root,output,meta,entry,preset,regex);
     assert.deepEqual(sources.map(x=>x.id),['st','rc']);
     const rc=entry.editions.find(x=>x.id==='rc');
-    assert.equal(rc.promptCount,149);assert.equal(rc.regexCount,493);
+    assert.equal(rc.promptCount,149);assert.equal(rc.regexCount,499);
     assert.equal(entry.editions.find(x=>x.id==='st').downloads,entry.downloads);
     for(const [kind,bytes] of [['preset',rcPreset],['regex',rcRegex]]){
       assert.deepEqual(await readFile(path.join(output,rc.downloads[kind].url)),bytes);
@@ -41,7 +41,7 @@ test('ST and enhanced RC keep independent byte-identical downloads and metadata'
     assert.ok(html.includes(`download="${meta.name} - Plot ${rc.plot} - RC.json"`));
     assert.ok(html.includes(`download="${publicName} - ST.json"`));
     assert.match(html,/ST Quick Replies/);
-    assert.match(html,/Customize ST packet/);assert.match(html,/Download RC preset/);assert.match(html,/RC display regex/);
+    assert.match(html,/Customize ST packet/);assert.match(html,/Customize RC packet/);assert.match(html,/Download original RC preset/);assert.match(html,/RC display regex/);
     assert.doesNotMatch(html,/edition-download pending/);
     assert.notEqual(rc.downloads.preset.url,entry.downloads.preset.url);
   }finally{

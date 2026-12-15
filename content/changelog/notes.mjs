@@ -1,3 +1,4 @@
+import { rcDisplayNotes } from './notes-rc-display.mjs';
 import { cognitionNotes } from './notes-plot-1.7.mjs';
 import { selectiveNotes } from './notes-plot-2.0.mjs';
 import { stDeltasNotes } from './notes-plot-2.0-st.mjs';
@@ -219,4 +220,4 @@ const baseNotes = [
   return [id,(id===persistentVersion||id===latestVersion)&&persistentOverrides[note.id]?persistentOverrides[note.id]:note.states[milestone]];
 }))})).concat(persistentNotes(reviewedVersions));
 
-export default versions=>stDeltasNotes(selectiveNotes(cognitionNotes(extendNotes(baseNotes,reviewedVersions)),versions),versions);
+export default versions=>rcDisplayNotes(stDeltasNotes(selectiveNotes(cognitionNotes(extendNotes(baseNotes,reviewedVersions)),versions),versions),versions);

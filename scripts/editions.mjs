@@ -1,7 +1,8 @@
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { frontends } from '../site/js/domain/frontends.js';
+import { derivePromptCatalogue } from './catalogue.mjs';
 
 const fileInfo=(url,bytes)=>({url,bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex')});
 async function readEditionSource(root,file){
@@ -24,7 +25,7 @@ export async function buildEditions(root,output,meta,entry,preset,regex){
     entry.downloads.quickReplies=fileInfo(`downloads/${meta.id}-${entry.edition}-quick-replies.json`,bytes);
     await writeFile(path.join(output,entry.downloads.quickReplies.url),bytes);
   }
-  const editions=[{id:entry.edition,plot:entry.plot,description:meta.editionDescription,guideUrl:meta.guideUrl,downloads:entry.downloads,promptCount:entry.promptCount,regexCount:entry.regexCount}];
+  const editions=[{id:entry.edition,plot:entry.plot,description:meta.editionDescription,guideUrl:meta.guideUrl,sourceUrl:entry.sourceUrl,downloads:entry.downloads,promptCount:entry.promptCount,regexCount:entry.regexCount}];
   for(const edition of meta.additionalEditions||[]){
     if(!frontends.some(x=>x.id===edition.id)||sources.some(x=>x.id===edition.id))throw Error('Unknown or repeated edition');
     const buffers=await Promise.all([edition.source,edition.regexSource].map(file=>readEditionSource(root,file)));
@@ -32,7 +33,13 @@ export async function buildEditions(root,output,meta,entry,preset,regex){
     if(!Array.isArray(p.prompts)||!Array.isArray(p.prompt_order)||!Array.isArray(r)||p.prompts.length>2000||r.length>2000)throw Error('Invalid edition source');
     const downloads={preset:fileInfo(`downloads/${meta.id}-${edition.id}.json`,buffers[0]),regex:fileInfo(`downloads/${meta.id}-${edition.id}-regex.json`,buffers[1])};
     await Promise.all([writeFile(path.join(output,downloads.preset.url),buffers[0]),writeFile(path.join(output,downloads.regex.url),buffers[1])]);
-    editions.push({id:edition.id,plot:edition.plot,ingredients:edition.ingredients,description:edition.description,guideUrl:edition.guideUrl,downloads,promptCount:p.prompts.length,regexCount:r.length});
+    const slug = `${meta.id}-${edition.id}`;
+    const { prompts } = derivePromptCatalogue(p, slug);
+    const catalogue = Buffer.from(JSON.stringify(prompts));
+    const sourceUrl = `data/${slug}-prompts-${createHash('sha256').update(catalogue).digest('hex')}.json`;
+    await mkdir(path.join(output,'data'),{recursive:true});
+    await writeFile(path.join(output,sourceUrl),catalogue);
+    editions.push({id:edition.id,plot:edition.plot,sourceUrl,ingredients:edition.ingredients,description:edition.description,guideUrl:edition.guideUrl,downloads,promptCount:p.prompts.length,regexCount:r.length});
     sources.push({id:edition.id,preset:buffers[0],regex:buffers[1]});
   }
   entry.editions=editions;
