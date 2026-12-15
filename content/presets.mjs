@@ -24,12 +24,13 @@ export default [
     plot: "2.0",
     sprite: "watcher-hellebore",
     seedIcon: "assets/parasocial-window.png",
-    seedArt: "assets/parasocial-window.png",
+    seedArt: "assets/parasocial-hellebore.png",
     source: "editions/st/plot-2.0.json",
     regexSource: "editions/st/plot-2.0-regex.json",
-    tagline: "A curious collective.",
+    tagline: "Lives of their own.",
+    packetCaption: "Goals, beliefs & secrets",
     description:
-      "Three literary personalities. Characters with minds of their own. Secrets that stay where they belong. An experiment in letting the story answer back.",
+      "A roleplay preset for characters with their own goals, beliefs, and secrets. They act on what they know and carry the consequences into later scenes.",
     testedOn: ["Gemini 4", "DeepSeek 4", "Claude Opus 4.6-5.5"],
     notes:
       "A playground for experiments, not a promise of perfect model behavior. Other models can use the preset, but have not been tested by the author.",

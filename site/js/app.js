@@ -49,7 +49,7 @@ function render() {
   const preset = catalogue.find((p) => p.id === route.id);
   if (route.type === "garden") main.innerHTML = garden(catalogue);
   else if (route.type === "guide") main.innerHTML = route.edition==='rc'?rolecallGuide(catalogue[0]):guide(catalogue[0]);
-  else if (route.type === "about") main.innerHTML = about();
+  else if (route.type === "about") main.innerHTML = about(catalogue[0]);
   else if (route.type === "changes") {
     main.innerHTML = changelog(preset);
     mountChangelog(main, preset, controller.signal);

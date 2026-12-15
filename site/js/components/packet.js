@@ -8,11 +8,11 @@ export function packet(
     paper = "cream",
     backdrop = null,
     frame = null,
-    caption = "a collective little consciousness",
+    caption = preset.packetCaption ?? "",
     illustration = preset.seedArt || null,
   } = {},
 ) {
-  return `<div class="seed-packet" data-paper="${h(paper)}"><img class="packet-body" src="${packetAsset("paper", paper)}" alt=""><span class="packet-kicker">EXQUISITE CORPSE</span><span class="packet-title">${h(preset.name.toUpperCase())}</span><div class="packet-art" data-frame="${h(frame || "none")}">${backdrop ? `<img class="packet-backdrop" src="${packetAsset("backdrop", backdrop)}" alt="">` : ""}${illustration ? `<img class="packet-illustration" src="${h(illustration)}" alt="${h(preset.name)} seeds">` : sprite(preset.sprite)}${frame ? `<img class="packet-frame" src="${packetAsset("frame", frame)}" alt="">` : ""}</div><span class="packet-caption">${h(caption)}</span><span class="packet-bottom">PRESET SEEDS</span></div>`;
+  return `<div class="seed-packet" data-paper="${h(paper)}"><img class="packet-body" src="${packetAsset("paper", paper)}" alt=""><span class="packet-kicker">EXQUISITE CORPSE</span><span class="packet-title">${h(preset.name.toUpperCase())}</span><div class="packet-art" data-frame="${h(frame || "none")}">${backdrop ? `<img class="packet-backdrop" src="${packetAsset("backdrop", backdrop)}" alt="">` : ""}${illustration ? `<img class="packet-illustration" src="${h(illustration)}" alt="">` : sprite(preset.sprite)}${frame ? `<img class="packet-frame" src="${packetAsset("frame", frame)}" alt="">` : ""}</div><span class="packet-caption">${h(caption)}</span><span class="packet-bottom">PRESET SEEDS</span></div>`;
 }
 export function downloads(preset, { compact = false, customize = false, onlyEdition = null } = {}) {
   const edition=frontends.find(x=>x.id===preset.edition);

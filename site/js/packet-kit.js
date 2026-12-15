@@ -14,7 +14,7 @@ async function start() {
   const preset = catalogue[0];
   if (!preset || typeof preset.name !== "string")
     throw Error("No preset is available to preview.");
-  controls.innerHTML = `<label>Packet name<input name="name" maxlength="32" value="${h(preset.name)}"></label><label>Caption<input name="caption" maxlength="80" value="a collective little consciousness"></label>${Object.entries(
+  controls.innerHTML = `<label>Packet name<input name="name" maxlength="32" value="${h(preset.name)}"></label><label>Caption<input name="caption" maxlength="80" value="${h(preset.packetCaption ?? "")}"></label>${Object.entries(
     packetParts,
   )
     .map(
