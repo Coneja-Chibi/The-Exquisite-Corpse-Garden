@@ -1,13 +1,68 @@
-import { guideScreenshot } from "../components/guide-screenshot.js?v=b62ac9833fd1aa67";
+import { guideScreenshot } from "../components/guide-screenshot.js?v=6e9ea971d8e9315e";
 import { escapeHtml as h } from '../domain/html.js?v=24cf2a5f94c9998c';
 import { downloads } from '../components/packet.js?v=eda7bb73842c6e0a';
 import { guideEditionLinks } from '../components/frontend-links.js?v=24cf2a5f94c9998c';
 
-export default preset=>`<div class="guide-page"><section class="guide-hero"><p class="eyebrow">THE POTTING SHED / ROLECALL EDITION</p><h1 id="page-title" tabindex="-1">RoleCall<br>quick start.</h1><p>${h(preset.name)} for RoleCall keeps notes about your story between replies. Here’s how to get it running and check what it remembers.</p>${guideEditionLinks('rc')}</section><div class="reading-layout"><aside class="guide-index panel"><p class="section-label">IN THIS GUIDE</p><a href="#rc-import" data-jump="rc-import">01 / Get started</a><a href="#rc-memory" data-jump="rc-memory">02 / What it remembers</a><a href="#rc-display" data-jump="rc-display">03 / What you’ll see</a><a href="#rc-macros" data-jump="rc-macros">04 / Check or change a note</a><a href="#rc-history" data-jump="rc-history">05 / Alternate replies</a><a href="#rc-references" data-jump="rc-references">More help</a></aside><div class="guide-steps">
-<section class="panel guide-step" id="rc-import"><span class="step-number">01</span><h2>Download both RC files.</h2><p>The preset tells the model how to write. The regex pack saves its story notes and turns them into the companion panels shown with your replies. You need both files below.</p>${downloads(preset,{onlyEdition:'rc'})}<ol><li>In RoleCall Settings, enable <strong>Understudies</strong>. This makes the memory tools available.</li><li>Open <strong>Create</strong>, then choose <strong>Import &amp; Migrate</strong>.</li><li>Drop both RC files into the importer, review them, and confirm the import. Select Parasocial and its regex pack for your scene.</li><li>Start chatting. ${h(preset.name)} updates its notes as replies finish.</li></ol><h3>RoleCall import screens</h3><div class="guide-screenshot-grid">${guideScreenshot("rcImportMenu")}${guideScreenshot("rcImportDialog")}</div><h3>Check what imported</h3><div class="guide-screenshot-grid">${guideScreenshot("rcPresetEditor")}${guideScreenshot("rcRegexEditor")}</div><p>Use the two RC files together. RoleCall saves and edits notes through Macros. If you play in SillyTavern, use the <a href="#/guide/st">ST setup guide</a> for the Quick Reply dashboard.</p></section>
-<section class="panel guide-step" id="rc-memory"><span class="step-number">02</span><h2>It keeps the notes that still matter.</h2><p>${h(preset.name)} can remember secrets, people, who is paying attention, character voices, beliefs and unfinished story threads. What it tracks depends on which ${h(preset.name)} controls you turn on.</p><p>For example: Mara knows where the key is hidden. In the next reply, someone else learns a different secret. ${h(preset.name)} can save that new secret while keeping Mara’s earlier one. The model doesn’t have to write every old note again each turn.</p><p>The new <strong>Events &amp; Claims</strong> section also separates what happened from what someone says happened. If a character accuses Mara of stealing the key, the accusation alone doesn’t make her guilty. Characters can believe it or doubt it based on what they know.</p><p><strong>Pushback</strong> lets characters judge a statement for themselves. The reply can show evidence from an earlier belief when the player already knows it. Events &amp; Claims now shares the saved notes in Macros. If you are upgrading, check that your earlier event and claim notes are available in the new layout.</p>${guideScreenshot("rcKnowledge")}<p>These are working notes made by the model. If it gets something wrong, you can read and correct them.</p></section>
-<section class="panel guide-step" id="rc-display"><span class="step-number">03</span><h2>The companion panels still show the story.</h2><p>The RC pack uses the saved notes to fill out ${h(preset.name)}’s companion panels. An older secret or unfinished thread can still appear there even when it didn’t change in the latest reply.</p>${guideScreenshot("rcDisplay")}<p>The <strong>Cognition</strong> panel shows who is actively thinking about something relevant now. Someone can leave that panel and still hold an earlier belief. Read those held assumptions in <strong>Macros &gt; Beliefs</strong>, alongside Current thinking and earlier saved assumptions. Turning Cognition off clears the current view, not the saved belief history.</p><p><strong>Updated</strong> marks a saved section that changed. <strong>History updated</strong> means the Events &amp; Claims notes changed; open Macros to read that full ledger.</p><p>Empty values are hidden by default. To show them, turn off <strong>Hide null rows</strong> in the regex editor.</p><p>You don’t have to open another tab just to see the companion panels. To browse or edit the full saved collection, use <strong>Macros</strong>.</p></section>
-<section class="panel guide-step" id="rc-macros"><span class="step-number">04</span><h2>Read or fix a note in Macros.</h2><p>Open the <strong>Prompting</strong> wing, then choose <strong>Macros</strong>. This is where RoleCall lets you see and edit saved information.</p><ol><li>Choose the preset’s page in the horizontal list. Existing pages may still be labeled Egregore.</li><li>Use <strong>Read</strong> to browse its sections: Knowledge, People, Attention, Voices, Beliefs, Open threads and Events &amp; Claims.</li><li>Choose <strong>Edit</strong> to change a note or add a record using the available fields.</li><li>Review your changes, then save. RoleCall checks them before accepting them.</li></ol>${guideScreenshot("rcEdit")}<p>Switching presets keeps the pages and their notes. If older saved values appear under <strong>Unassigned</strong>, use <strong>Manage pages</strong> to assign them to a page.</p><details><summary>What happens if I delete a page?</summary><p>Deleting only the page moves its notes to Unassigned. Choosing to delete the page <em>and its variables</em> removes the notes too. Check which action you selected.</p></details></section>
-<section class="panel guide-step" id="rc-history"><span class="step-number">05</span><h2>Alternate replies keep their own notes.</h2><p>If you switch between alternate replies, also called swipes, or choose a different conversation branch, RoleCall uses the notes saved with that version of the story.</p><p>Notes update when a new reply finishes. Opening an old reply doesn’t save its contents again. Messages from before you added the RC pack won’t automatically gain saved notes.</p></section>
-<section class="panel guide-step" id="rc-references"><h2>Want to look further?</h2><p>For the differences between releases, <a href="#/changes/${h(preset.id)}">open the quest board</a> and choose the versions you’re moving between.</p><details><summary>Technical help for RoleCall’s memory tools</summary><p>These explain RoleCall’s general tools if you want to understand or customize them:</p><ul><li><a href="https://rolecallstudios.com/docs/guides/saved-macros" target="_blank" rel="noopener">Reading and editing saved information in Macros</a></li><li><a href="https://rolecallstudios.com/docs/guides/regex-captures" target="_blank" rel="noopener">How regex rules save information from replies</a></li></ul></details></section>
+export default preset => `<div class="guide-page">
+<section class="guide-hero">
+  <p class="eyebrow">THE POTTING SHED / ROLECALL EDITION</p>
+  <h1 id="page-title" tabindex="-1">RoleCall setup guide</h1>
+  <p>Install ${h(preset.name)} for RoleCall, check it in a scene, or update an existing install.</p>
+  ${guideEditionLinks('rc')}
+</section>
+<div class="reading-layout">
+<aside class="guide-index panel">
+  <p class="section-label">IN THIS GUIDE</p>
+  <a href="#rc-import" data-jump="rc-import">01 / Download and import</a>
+  <a href="#rc-display" data-jump="rc-display">02 / Activate and verify</a>
+  <a href="#rc-macros" data-jump="rc-macros">03 / Check saved notes</a>
+  <a href="#rc-update" data-jump="rc-update">Update an existing install</a>
+</aside>
+<div class="guide-steps">
+<section class="panel guide-step" id="rc-import">
+  <span class="step-number">01</span>
+  <h2>Download and import both files</h2>
+  <p>Download the RoleCall preset and its matching display regex below.</p>
+  ${downloads(preset,{onlyEdition:'rc'})}
+  <ol>
+    <li>In RoleCall <strong>Settings</strong>, turn on <strong>Understudies</strong> and confirm. This enables regex captures for saved notes.</li>
+    <li>Open <strong>Create</strong> and choose <strong>Import &amp; Migrate</strong>.</li>
+    <li>Drop both JSON files into the import window. Review the preset and regex entries, then confirm the import.</li>
+  </ol>
+  ${guideScreenshot("rcImportDialog")}
+</section>
+<section class="panel guide-step" id="rc-display">
+  <span class="step-number">02</span>
+  <h2>Activate the preset and regex in a scene</h2>
+  <ol>
+    <li>Open a scene. If its chat view is Basic, switch to <strong>Full Stage</strong> to access Prompting.</li>
+    <li>In <strong>Prompting ? Preset</strong>, select the imported preset. In <strong>Prompting ? Regex</strong>, enable its matching regex pack.</li>
+    <li>Send a message and wait for the reply to finish. Look for the companion assessment with the reply.</li>
+  </ol>
+  ${guideScreenshot("rcDisplay")}
+  <p>If the reply shows raw JSON or tags, check that the matching pack is active in <strong>Prompting ? Regex</strong>. If the panels show up but notes fail to save after a reply that changes the story, check <strong>Understudies</strong>.</p>
+</section>
+<section class="panel guide-step" id="rc-macros">
+  <span class="step-number">03</span>
+  <h2>Check or correct saved notes</h2>
+  <ol>
+    <li>Open <strong>Prompting ? Macros ? Values</strong> and choose the preset?s page. Older pages may be labeled Egregore.</li>
+    <li>Pick a section such as <strong>Knowledge</strong> or <strong>Events &amp; Claims</strong>. Look for a record from a completed reply that added or changed a story detail.</li>
+    <li>To correct a record, choose <strong>Edit</strong>, make the change, then save.</li>
+  </ol>
+  ${guideScreenshot("rcEdit")}
+  <p>If older variables appear under <strong>Unassigned</strong>, use <strong>Manage pages</strong> to assign them to a named page.</p>
+</section>
+<section class="panel guide-step" id="rc-update">
+  <h2>Update an existing install</h2>
+  <ol>
+    <li>In the scene you want to keep, open <strong>Prompting ? Macros ? Values</strong>. Note the current preset page and a few records you can check after updating. Keep a copy of any custom preset settings you want to reapply.</li>
+    <li><a href="#rc-import" data-jump="rc-import">Download and import both new RC files</a>. Keep the previous copies in your library so you can switch back if needed.</li>
+    <li>Return to the <strong>same scene</strong>. Select the new preset in <strong>Prompting ? Preset</strong>. In <strong>Prompting ? Regex</strong>, disable the old Parasocial or Egregore pack and enable the new one. Check that only one version of the pack is active.</li>
+    <li>Open <strong>Macros ? Values</strong> and check the older preset page or <strong>Unassigned</strong> for your existing records. Leave the old Macros page and its variables in place.</li>
+    <li>Send a fresh turn. Once the reply finishes, check that the companion renders and that a new story change appears in Macros. Check both the old and new preset pages if RoleCall lists them separately.</li>
+  </ol>
+  <p>Switching presets preserves saved Macro values in the scene. If you are several releases behind, check the <a href="#/changes/${h(preset.id)}">release notes</a> for changes to the saved records before continuing.</p>
+  <p>See RoleCall?s <a href="https://rolecallstudios.com/docs/guides/saved-macros">Saved Macros guide</a> and <a href="https://rolecallstudios.com/docs/guides/regex-captures">regex capture guide</a> for more help.</p>
+</section>
 </div></div></div>`;

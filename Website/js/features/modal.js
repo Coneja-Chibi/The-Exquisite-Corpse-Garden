@@ -10,6 +10,11 @@ export function createModal(dialog) {
   }
   dialog.addEventListener('click', (event) => {
     if (event.target.closest('[data-close-modal]')) dialog.close();
+    const zoom = event.target.closest('[data-image-zoom]');
+    if (zoom) {
+      const expanded = dialog.querySelector('.image-viewport').classList.toggle('is-zoomed');
+      zoom.setAttribute('aria-pressed', String(expanded));
+    }
     const view = event.target.closest('[data-example-view]');
     if (view) {
       for (const button of dialog.querySelectorAll('[data-example-view]'))
@@ -24,7 +29,7 @@ export function createModal(dialog) {
   });
   return {
     image(item) {
-      show(item.title, `<img class="expanded-image" src="${h(item.url)}" alt="${h(item.alt)}"><a href="${h(item.url)}" target="_blank" rel="noopener">Open original image ↗</a>`, 'image');
+      show(item.title, `<button type="button" data-image-zoom aria-pressed="false">Actual size</button><div class="image-viewport" tabindex="0" role="region" aria-label="Image preview"><img class="expanded-image" src="${h(item.url)}" alt="${h(item.alt)}"></div>`, 'image');
     },
     reply(option) {
       show(`${option.name}: reply example`, replyPreview(option), 'reply');

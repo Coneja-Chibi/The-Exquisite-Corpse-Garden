@@ -3,12 +3,12 @@ import { assetUrl } from './asset-url.js?v=eda7bb73842c6e0a';
 import { header, footer, noticeMarkup } from "./components/shell.js?v=24cf2a5f94c9998c";
 import garden from "./views/garden.js?v=24cf2a5f94c9998c";
 import greenhouse from "./views/greenhouse.js?v=eda7bb73842c6e0a";
-import guide from "./views/guide.js?v=b62ac9833fd1aa67";
-import rolecallGuide from "./views/rolecall-guide.js?v=b62ac9833fd1aa67";
+import guide from "./views/guide.js?v=6e9ea971d8e9315e";
+import rolecallGuide from "./views/rolecall-guide.js?v=6e9ea971d8e9315e";
 import about from "./views/about.js?v=24cf2a5f94c9998c";
 import { mountPacketEditions } from "./features/customizer.js?v=eda7bb73842c6e0a";
 import { createLibrary } from "./features/library.js?v=eda7bb73842c6e0a";
-import { createModal } from "./features/modal.js?v=24cf2a5f94c9998c";
+import { createModal } from "./features/modal.js?v=6e9ea971d8e9315e";
 import { mountGreenhouse } from "./features/greenhouse.js?v=24cf2a5f94c9998c";
 import changelog from "./views/changelog.js?v=24cf2a5f94c9998c";
 import { mountChangelog } from "./features/changelog.js?v=24cf2a5f94c9998c";
@@ -86,6 +86,11 @@ function render() {
   });
 }
 main.addEventListener("click", (event) => {
+  const guideImage = event.target.closest("[data-guide-image]")?.querySelector("img");
+  if (guideImage) {
+    modal.image({ title: guideImage.alt, url: guideImage.src, alt: guideImage.alt });
+    return;
+  }
   const jump = event.target.closest("[data-jump]");
   if (jump) {
     event.preventDefault();

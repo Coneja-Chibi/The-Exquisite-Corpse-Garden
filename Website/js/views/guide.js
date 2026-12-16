@@ -1,5 +1,5 @@
 import { guideEditionLinks } from "../components/frontend-links.js?v=24cf2a5f94c9998c";
-import { guideScreenshot } from "../components/guide-screenshot.js?v=b62ac9833fd1aa67";
+import { guideScreenshot } from "../components/guide-screenshot.js?v=6e9ea971d8e9315e";
 import { sprite, escapeHtml as h } from "../domain/html.js?v=24cf2a5f94c9998c";
 import { downloads } from "../components/packet.js?v=eda7bb73842c6e0a";
 
