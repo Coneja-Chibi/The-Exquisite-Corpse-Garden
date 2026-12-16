@@ -99,8 +99,7 @@
   margin: 30px 0;
 }
 .inventory-packet .seed-packet {
-  max-width: 210px;
-  transform: rotate(-2deg);
+  max-width: 270px;
 }
 .seed-inventory > .small-link {
   display: block;
