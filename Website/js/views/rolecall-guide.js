@@ -1,4 +1,4 @@
-import { guideScreenshot } from "../components/guide-screenshot.js?v=6e9ea971d8e9315e";
+import { guideScreenshot } from "../components/guide-screenshot.js?v=f05f2f8ce333708e";
 import { escapeHtml as h } from '../domain/html.js?v=24cf2a5f94c9998c';
 import { downloads } from '../components/packet.js?v=eda7bb73842c6e0a';
 import { guideEditionLinks } from '../components/frontend-links.js?v=24cf2a5f94c9998c';
@@ -58,7 +58,12 @@ export default preset => `<div class="guide-page">
   <ol>
     <li>In the scene you want to keep, open <strong>Prompting ? Macros ? Values</strong>. Note the current preset page and a few records you can check after updating. Keep a copy of any custom preset settings you want to reapply.</li>
     <li><a href="#rc-import" data-jump="rc-import">Download and import both new RC files</a>. Keep the previous copies in your library so you can switch back if needed.</li>
-    <li>Return to the <strong>same scene</strong>. Select the new preset in <strong>Prompting ? Preset</strong>. In <strong>Prompting ? Regex</strong>, disable the old Parasocial or Egregore pack and enable the new one. Check that only one version of the pack is active.</li>
+    <li>Return to the <strong>same scene</strong>. In <strong>Prompting ? Preset</strong>, switch to the new preset.
+      ${guideScreenshot("rcUpdatePreset")}
+    </li>
+    <li>In <strong>Prompting ? Regex</strong>, remove the old Parasocial or Egregore pack from the active selection and choose <strong>Use</strong> on the new one. Check that only the new version says <strong>Selected</strong>.
+      ${guideScreenshot("rcUpdateRegex")}
+    </li>
     <li>Open <strong>Macros ? Values</strong> and check the older preset page or <strong>Unassigned</strong> for your existing records. Leave the old Macros page and its variables in place.</li>
     <li>Send a fresh turn. Once the reply finishes, check that the companion renders and that a new story change appears in Macros. Check both the old and new preset pages if RoleCall lists them separately.</li>
   </ol>
