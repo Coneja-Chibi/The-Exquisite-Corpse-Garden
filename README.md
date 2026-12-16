@@ -1,3 +1,6 @@
+<img width="1254" height="1254" alt="Parasocial - Flower Cover" src="https://github.com/user-attachments/assets/91b74920-9164-45f4-8248-4b4331d9a4fa" />
+
+
 # [\[PARASOCIAL\]](https://coneja-chibi.github.io/The-Exquisite-Corpse-Garden/parasocial.html)
 
 Welcome to my newest preset, **PARASOCIAL**. It’s a roleplay preset for SillyTavern and RoleCall, tuned mainly on Gemini. I’ve tested it on several other SOTA models and it seems to work fine! DeepSeek is about as far as I’ve gone with Chinese open-weight models.
