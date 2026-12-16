@@ -125,6 +125,18 @@
   background: var(--paper);
   box-shadow: var(--shadow);
 }
+#packet-st {
+  box-shadow: var(--shadow), 0 0 0 2px var(--badge-choices), 0 0 26px var(--badge-choices);
+}
+#packet-st a { font-weight: 700; }
+@media (prefers-reduced-motion: no-preference) {
+  #packet-st:not([hidden]) { animation: packet-wiggle 460ms ease-out; }
+}
+@keyframes packet-wiggle {
+  25% { transform: translateX(-2px) rotate(-0.8deg); }
+  55% { transform: translateX(2px) rotate(0.8deg); }
+  80% { transform: rotate(-0.35deg); }
+}
 .edition-packet .edition-download { padding: 12px; }
 .edition-packet .edition-download h3 { margin-bottom: 2px; }
 .edition-packet .edition-plot { margin: 0 0 6px; }
