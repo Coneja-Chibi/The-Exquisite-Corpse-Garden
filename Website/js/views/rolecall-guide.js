@@ -1,4 +1,4 @@
-import { guideScreenshot } from "../components/guide-screenshot.js?v=50301fcdcf80caf5";
+import { guideScreenshot } from "../components/guide-screenshot.js?v=834ce338d420af6f";
 import { escapeHtml as h } from '../domain/html.js?v=24cf2a5f94c9998c';
 import { downloads } from '../components/packet.js?v=eda7bb73842c6e0a';
 import { guideEditionLinks } from '../components/frontend-links.js?v=24cf2a5f94c9998c';
