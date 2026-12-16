@@ -25,7 +25,7 @@
 }
 .guide-hero > p:not(.eyebrow) {
   max-width: 620px;
-  font-size: 14px;
+  font-size: var(--text-ui);
 }
 .reading-layout {
   display: grid;
@@ -43,7 +43,7 @@
 .guide-index > a {
   display: block;
   margin: 18px 0;
-  font-size: 12px;
+  font-size: var(--text-small);
 }
 .guide-index > .sprite {
   display: block;
@@ -73,7 +73,7 @@
   position: absolute;
   right: 15px;
   top: 15px;
-  font: 12px var(--pixel);
+  font: var(--text-label) var(--pixel);
   color: #976575;
 }
 .guide-step .download-actions {
@@ -88,17 +88,17 @@
   object-position: left;
   border: 1px solid var(--line);
 }
-.guide-screenshot figcaption { max-width: 75ch; margin-top: 12px; font-size: 13px; }
+.guide-screenshot figcaption { max-width: 75ch; margin-top: 12px; font-size: var(--text-ui); }
 .guide-screenshot .fine { display: block; margin-top: 6px; }
 .guide-step details {
   border-top: 1px dashed #b79a87;
   padding: 18px 0;
 }
 .guide-step summary {
-  font-size: 13px;
+  font-size: var(--text-ui);
 }
 .guide-step details p {
-  font-size: 13px;
+  font-size: var(--text-ui);
 }
 .about-page {
   padding: 35px var(--space) 55px;
@@ -158,7 +158,7 @@
   border: 2px solid var(--line);
   padding: 11px;
   text-align: left;
-  font-size: 12px;
+  font-size: var(--text-small);
   min-height: 44px;
 }
 .gallery-choices button[aria-pressed='true'] {
@@ -169,7 +169,7 @@
   margin: 0;
 }
 .gallery-figure figcaption {
-  font: 13px/1.8 var(--pixel);
+  font: var(--text-ui)/1.8 var(--pixel);
   margin-bottom: 20px;
 }
 .gallery-figure > button {
@@ -239,7 +239,7 @@
 }
 .source-badges .badge {
   position: relative;
-  font: 600 12px/1.5 var(--body);
+  font: 600 var(--text-small)/1.5 var(--body);
   color: var(--ink);
   background: var(--badge-color, var(--badge-notes));
   padding-right: 20px;
@@ -283,19 +283,19 @@
   border-left: 3px solid var(--line);
   padding: 8px 16px;
   max-width: 85ch;
-  font: 13px/1.8 var(--body);
+  font: var(--text-ui)/1.8 var(--body);
 }
 .source-readme strong {
-  font-size: 12px;
+  font-size: var(--text-small);
   color: var(--muted);
 }
 .source-readme p { margin: 6px 0 0; }
 .prompt-block summary {
-  font-size: 13px;
+  font-size: var(--text-ui);
 }
 .prompt-block pre {
   white-space: pre-wrap;
-  font-size: 12px;
+  font-size: var(--text-small);
   line-height: 1.7;
   background: #fff6e6;
   padding: 18px;
@@ -314,9 +314,9 @@
   border: 1px solid var(--line);
   background: var(--cream);
 }
-.token-estimate h4 { margin: 0; font: 600 15px/1.5 var(--body); }
+.token-estimate h4 { margin: 0; font: 600 var(--text-body)/1.5 var(--body); }
 .token-estimate-value { margin: 12px 0; font: 600 24px/1.5 var(--body); }
-.frontend-links { margin: 24px 0; font-size: 13px; }
+.frontend-links { margin: 24px 0; font-size: var(--text-ui); }
 .frontend-links p { margin-top: 10px; }
 .growing-notes > p {
   margin: 20px 0;
@@ -328,11 +328,11 @@
   margin: 25px 0;
 }
 .growing-notes dt {
-  font-size: 12px;
+  font-size: var(--text-small);
 }
 .growing-notes dd {
   margin: 8px 0;
-  font: 12px/1.7 var(--pixel);
+  font: var(--text-label)/1.7 var(--pixel);
 }
 .growing-notes details {
   border-block: 1px dashed var(--line);
@@ -344,13 +344,13 @@
 }
 .growing-notes details code {
   display: block;
-  font-size: 11px;
+  font-size: var(--text-small);
   background: #fff6e4;
   padding: 10px;
 }
 .growing-notes details label {
   display: block;
-  font-size: 11px;
+  font-size: var(--text-small);
   margin: 15px 0 5px;
 }
 dialog {
@@ -375,7 +375,7 @@ dialog::backdrop {
   margin-bottom: 20px;
 }
 .modal-heading h2 {
-  font-size: 15px;
+  font-size: var(--text-body);
 }
 .modal-heading button {
   background: var(--rose);
@@ -390,7 +390,7 @@ dialog::backdrop {
   margin: auto auto 20px;
 }
 dialog > a {
-  font-size: 12px;
+  font-size: var(--text-small);
 }
 @media (max-width: 900px) {
   .reading-layout {
@@ -431,10 +431,10 @@ dialog > a {
     padding: 23px;
   }
   .guide-step h2 {
-    font-size: 15px;
+    font-size: var(--text-body);
   }
   .guide-step p {
-    font-size: 13px;
+    font-size: var(--text-ui);
   }
   .about-page {
     padding: 25px 20px;
@@ -446,7 +446,7 @@ dialog > a {
     font-size: 16px;
   }
   .about-note p {
-    font-size: 13px;
+    font-size: var(--text-ui);
   }
   .about-note blockquote {
     font-size: 16px;
@@ -455,29 +455,29 @@ dialog > a {
     grid-template-columns: 1fr 1fr;
   }
   .gallery-choices button {
-    font-size: 11px;
+    font-size: var(--text-small);
   }
   .gallery-figure figcaption {
-    font-size: 11px;
+    font-size: var(--text-small);
   }
   .growing-notes dl {
     gap: 20px;
   }
   .source-library label {
-    font-size: 13px;
+    font-size: var(--text-ui);
   }
   .prompt-block {
     padding: 12px;
   }
   .prompt-block summary {
-    font-size: 12px;
+    font-size: var(--text-small);
   }
   .prompt-block pre {
     padding: 12px;
-    font-size: 11px;
+    font-size: var(--text-small);
   }
   .modal-heading h2 {
-    font-size: 12px;
+    font-size: var(--text-small);
   }
   dialog {
     padding: 16px;

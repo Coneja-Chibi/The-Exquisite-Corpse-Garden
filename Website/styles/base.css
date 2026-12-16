@@ -5,7 +5,7 @@ body {
   margin: 0;
   background: var(--night);
   color: var(--ink);
-  font: 15px/1.7 var(--body);
+  font: var(--text-body)/1.65 var(--body);
 }
 button,
 input,
@@ -39,7 +39,7 @@ h1 {
   font-size: clamp(24px, 3vw, 43px);
 }
 h3 {
-  font-size: 14px;
+  font-size: var(--text-ui);
 }
 [hidden] {
   display: none !important;
@@ -104,7 +104,7 @@ a:hover {
   align-items: center;
   gap: 12px;
   text-decoration: none;
-  font: 12px/1.6 var(--pixel);
+  font: var(--text-label)/1.6 var(--pixel);
 }
 .garden-brand > .sprite {
   width: 40px;
@@ -112,7 +112,7 @@ a:hover {
 }
 .garden-brand small {
   display: block;
-  font: 11px/1.6 var(--body);
+  font: var(--text-small)/1.6 var(--body);
   margin-top: 2px;
 }
 .garden-brand > .bloom-stage .flower {
@@ -140,7 +140,7 @@ a:hover {
   z-index: 10;
   width: max-content;
   max-width: 90%;
-  font-size: 13px;
+  font-size: var(--text-ui);
 }
 .loading,
 .empty-state,
@@ -167,7 +167,7 @@ select {
 }
 code,
 pre {
-  font-family: var(--body);
+  font-family: var(--mono);
   overflow-wrap: anywhere;
 }
 details > summary {
@@ -179,7 +179,7 @@ details p {
 }
 .field-label {
   display: block;
-  font-size: 12px;
+  font-size: var(--text-small);
   margin: 15px 0 8px;
 }
 @media (max-width: 900px) {
@@ -188,13 +188,6 @@ details p {
   }
   .site-nav nav {
     gap: 14px;
-    font-size: 12px;
-  }
-  .garden-brand {
-    font-size: 12px;
-  }
-  .garden-brand small {
-    font-size: 10px;
   }
 }
 @media (max-width: 640px) {
@@ -202,9 +195,6 @@ details p {
     padding: 10px 16px;
     flex-wrap: wrap;
     gap: 8px;
-  }
-  .garden-brand {
-    font-size: 12px;
   }
   .garden-brand > .sprite {
     width: 32px;
@@ -215,12 +205,11 @@ details p {
     margin-top: 0;
     justify-content: space-between;
     gap: 10px;
-    font-size: 10px;
     flex-wrap: wrap;
   }
   .site-footer {
     padding: 24px 20px;
-    font-size: 10px;
+    font-size: var(--text-small);
   }
   .site-footer > span:nth-child(2) {
     display: none;
@@ -228,11 +217,7 @@ details p {
   .panel {
     padding: 20px;
   }
-  .eyebrow {
-    font-size: 9px;
-  }
   .pixel-button {
-    font-size: 10px;
     padding-inline: 14px;
   }
   .download-actions {
@@ -246,7 +231,7 @@ details p {
     height: 85px;
   }
   .packet-title {
-    font-size: 14px;
+    font-size: var(--text-ui);
   }
   h1 {
     font-size: 25px;

@@ -20,7 +20,7 @@
   z-index: -1;
 }
 .packet-kicker {
-  font: 12px/1.5 var(--body);
+  font: var(--text-small)/1.5 var(--body);
 }
 .packet-title {
   font: 700 16px/1.4 var(--sign);
@@ -74,9 +74,9 @@
   z-index: 2;
 }
 .packet-caption {
-  font: 12px/1.5 var(--body);
+  font: var(--text-small)/1.5 var(--body);
   overflow-wrap: anywhere;
 }
 .packet-bottom {
-  font: 12px/1.5 var(--body);
+  font: var(--text-small)/1.5 var(--body);
 }

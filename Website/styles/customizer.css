@@ -1,12 +1,12 @@
 [data-customizer] > p {
-  font-size: 13px;
+  font-size: var(--text-ui);
   margin: 18px 0;
 }
 [data-customizer] h2 {
   font-size: 16px;
 }
 [data-customizer] h3 {
-  font-size: 14px;
+  font-size: var(--text-ui);
   margin: 18px 0;
 }
 .customizer-options {
@@ -30,7 +30,7 @@
   gap: 10px;
 }
 .preview-note {
-  font-size: 12px;
+  font-size: var(--text-small);
   margin: 12px 0;
 }
 @container (min-width: 700px) {
@@ -46,7 +46,7 @@
   border: 2px solid var(--line);
 }
 .customizer-options legend {
-  font: 600 13px/1.4 var(--body);
+  font: 600 var(--text-ui)/1.4 var(--body);
   padding: 0 5px;
 }
 .customizer-option {
@@ -55,7 +55,7 @@
   gap: 10px;
   min-height: 42px;
   padding: 8px;
-  font-size: 13px;
+  font-size: var(--text-ui);
   cursor: pointer;
 }
 .customizer-option:has(input:checked) {
@@ -68,7 +68,7 @@
   accent-color: #65446e;
 }
 .customizer-source {
-  font-size: 12px;
+  font-size: var(--text-small);
   margin: 0 8px 8px;
 }
 .customizer-source summary {
@@ -80,7 +80,7 @@
   margin: 0 16px 12px;
   padding: 0;
   min-height: 24px;
-  font: 12px/1.7 var(--body);
+  font: var(--text-small)/1.7 var(--body);
   color: var(--ink);
   background: none;
   border: none;
@@ -98,7 +98,7 @@ dialog[data-kind="reply"] .reply-preview pre { max-height: 65vh; }
 }
 .reply-preview-modes button {
   padding: 8px 10px;
-  font: 600 12px/1.5 var(--body);
+  font: 600 var(--text-small)/1.5 var(--body);
   color: var(--ink);
   background: var(--cream);
   border: 1px solid var(--line);
@@ -110,7 +110,7 @@ dialog[data-kind="reply"] .reply-preview pre { max-height: 65vh; }
   overflow-wrap: anywhere;
   max-height: 380px;
   overflow: auto;
-  font: 12px/1.7 var(--body);
+  font: var(--text-small)/1.7 var(--mono);
   padding: 12px;
   background: var(--cream);
 }
@@ -143,7 +143,7 @@ dialog[data-kind="reply"] .reply-preview pre { max-height: 65vh; }
 }
 .customizer-actions .pixel-button,
 [data-customizer] > .pixel-button {
-  font: 600 13px/1.4 var(--body);
+  font: 600 var(--text-ui)/1.4 var(--body);
 }
 .customizer-actions button:disabled {
   opacity: 0.5;
@@ -152,16 +152,16 @@ dialog[data-kind="reply"] .reply-preview pre { max-height: 65vh; }
 .customizer-error {
   min-height: 24px;
   color: #833346;
-  font-size: 13px;
+  font-size: var(--text-ui);
 }
 .customizer-notice {
   min-height: 24px;
   color: #35513b;
-  font-size: 13px;
+  font-size: var(--text-ui);
 }
 .customizer-review {
   padding-left: 18px;
-  font-size: 12px;
+  font-size: var(--text-small);
 }
 .customizer-review li {
   margin: 14px 0;
@@ -184,10 +184,10 @@ dialog[data-kind="reply"] .reply-preview pre { max-height: 65vh; }
 .customizer-readme {
   padding: 0 0 10px;
   border-bottom: 1px solid var(--line);
-  font-size: 13px;
+  font-size: var(--text-ui);
 }
 [data-customizer] > .eyebrow {
-  font: 600 12px/1.6 var(--body);
+  font: 600 var(--text-small)/1.6 var(--body);
   margin-bottom: 8px;
 }
 .preview-modes {
@@ -198,12 +198,12 @@ dialog[data-kind="reply"] .reply-preview pre { max-height: 65vh; }
   border-bottom: 1px solid var(--line);
   margin-bottom: 28px;
 }
-.preview-modes button { font: 600 13px/1.4 var(--body); }
+.preview-modes button { font: 600 var(--text-ui)/1.4 var(--body); }
 .preview-modes button[aria-pressed="true"] { background: var(--sage); }
 [data-resolved-preview] {
   max-width: 85ch;
   margin: auto;
-  font: 14px/1.85 var(--body);
+  font: var(--text-ui)/1.85 var(--body);
   overflow-wrap: anywhere;
 }
 [data-resolved-preview] h4 {
@@ -213,7 +213,7 @@ dialog[data-kind="reply"] .reply-preview pre { max-height: 65vh; }
   margin: 42px 0 24px;
 }
 .resolved-block { margin: 28px 0; }
-.resolved-block > h5 { font: 600 15px/1.6 var(--body); margin: 0 0 14px; }
+.resolved-block > h5 { font: 600 var(--text-body)/1.6 var(--body); margin: 0 0 14px; }
 .resolved-block p { margin: 16px 0; }
 .board-profile {
   background: var(--cream);

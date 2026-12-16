@@ -16,7 +16,7 @@
   margin-top: 15px;
 }
 .greenhouse-heading > p {
-  font-size: 14px;
+  font-size: var(--text-ui);
 }
 .greenhouse-stamp {
   font: 32px/1.5 var(--pixel);
@@ -28,7 +28,7 @@
 }
 .greenhouse-stamp small {
   display: block;
-  font: 8px/1.8 var(--pixel);
+  font: var(--text-label)/1.8 var(--pixel);
 }
 .greenhouse-grid {
   display: grid;
@@ -59,7 +59,7 @@
   gap: 8px;
   min-width: 0;
   padding: 10px 4px;
-  font: 700 14px/1.3 var(--sign);
+  font: 700 var(--text-ui)/1.3 var(--body);
 }
 .edition-button[aria-expanded="true"] { background: var(--sage); }
 .edition-button img { object-fit: contain; }
@@ -98,7 +98,7 @@
 }
 .inventory-selected small {
   display: block;
-  font-size: 10px;
+  font-size: var(--text-small);
 }
 .inventory-packet {
   display: flex;
@@ -115,33 +115,31 @@
 }
 .packet-stats {
   margin: 22px 0;
-  font-size: 11px;
+  font-size: var(--text-ui);
   border-top: 2px dashed #c5a88f;
   padding-top: 12px;
 }
 .packet-stats > div {
   display: flex;
   justify-content: space-between;
-  gap: 15px;
+  gap: 12px;
+  flex-wrap: wrap;
   margin-top: 8px;
 }
 .packet-stats dd {
   margin: 0;
 }
-.small-link {
-  font-size: 11px;
-}
 .plant-limitation {
   background: var(--paper);
   padding: 10px 12px;
-  font-size: 11px;
+  font-size: var(--text-small);
   color: var(--muted);
 }
 .personality-panel {
   padding: 20px;
 }
 .personality-panel h2 {
-  font-size: 12px;
+  font-size: var(--text-small);
 }
 .personality-grid {
   display: grid;
@@ -152,7 +150,7 @@
   border: 2px solid var(--line);
   min-height: 45px;
   background: #f0e4d6;
-  font-size: 11px;
+  font-size: var(--text-small);
   display: flex;
   gap: 5px;
   align-items: center;
@@ -170,7 +168,7 @@
   border-top: 2px dashed #b69b92;
   margin-top: 22px;
   padding-top: 18px;
-  font-size: 12px;
+  font-size: var(--text-small);
 }
 .board-description > .sprite {
   float: right;
@@ -178,7 +176,7 @@
   height: 70px;
 }
 .board-description h3 {
-  font-size: 12px;
+  font-size: var(--text-small);
   margin-bottom: 13px;
 }
 .reset-mix {
@@ -186,7 +184,7 @@
 }
 .preview-note {
   margin-top: 8px;
-  font-size: 10px;
+  font-size: var(--text-small);
 }
 .plant-library {
   padding: 35px var(--space) 45px;
@@ -200,7 +198,7 @@
   margin: 13px 0;
 }
 .plant-section-heading > p:last-child {
-  font-size: 14px;
+  font-size: var(--text-ui);
 }
 .library-tabs {
   display: flex;
@@ -215,14 +213,14 @@
   padding: 12px 17px;
   min-height: 44px;
   white-space: nowrap;
-  font-size: 12px;
+  font-size: var(--text-small);
 }
 .library-tabs button[aria-selected="true"] {
   background: var(--paper);
   box-shadow: 3px 3px 0 var(--line);
 }
 .library-tabs button span {
-  font-size: 10px;
+  font-size: var(--text-small);
   margin-left: 9px;
 }
 .ingredient-edition {
@@ -253,7 +251,7 @@
 .return-garden {
   display: inline-block;
   margin-top: 25px;
-  font-size: 13px;
+  font-size: var(--text-ui);
   padding: 10px 0;
 }
 @media (max-width: 1100px) {
@@ -327,11 +325,7 @@
     position: static;
     min-height: 0;
   }
-  .plant-section-heading > p:last-child {
-    font-size: 12px;
-  }
   .library-tabs button {
-    font-size: 11px;
     padding: 10px 12px;
   }
 }

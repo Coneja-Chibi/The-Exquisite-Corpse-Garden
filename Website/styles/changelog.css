@@ -7,7 +7,7 @@
   --wood-light: #ae7941;
   --quest-line: #9c7341;
   color: var(--ink);
-  font: 15px/1.8 var(--body);
+  font: var(--text-body)/1.8 var(--body);
   container-type: inline-size;
 }
 .quest-board *, .quest-board *::before, .quest-board *::after { box-sizing: border-box; }
@@ -16,9 +16,9 @@
 .quest-board button { cursor: pointer; touch-action: manipulation; }
 .quest-board button:disabled { opacity: .45; cursor: default; }
 .quest-board .quest-edition-picker { display: flex; flex-wrap: wrap; align-items: end; gap: 16px 28px; padding: 20px 24px; background: #203f2c; color: #fff0c0; border: 3px solid #79522e; margin-bottom: 20px; }
-.quest-board .quest-edition-picker label { font: 12px/1.5 var(--sign); min-width: 0; flex: 0 1 340px; }
+.quest-board .quest-edition-picker label { font: var(--text-small)/1.5 var(--sign); min-width: 0; flex: 0 1 340px; }
 .quest-board .quest-edition-picker select { display: block; margin-top: 7px; }
-.quest-board .quest-edition-picker p { font-size: 13px; flex: 1 1 260px; }
+.quest-board .quest-edition-picker p { font-size: var(--text-ui); flex: 1 1 260px; }
 .quest-board > .quest-empty { background: var(--paper); }
 .quest-board button:focus-visible, .quest-board select:focus-visible, .quest-board a:focus-visible, .quest-board summary:focus-visible { outline: 3px solid #244b3d; outline-offset: 3px; }
 .quest-board [hidden] { display: none !important; }
@@ -29,22 +29,22 @@
 .quest-board .quest-banner { display: flex; align-items: center; justify-content: space-between; gap: 25px; min-height: 200px; padding: 22px 28px; border: 10px solid var(--wood); border-bottom: 4px solid var(--wood-dark); background: linear-gradient(90deg,#17322c22,#23382b11 60%,#15302788),url('../assets/greenhouse-garden.png') center 53%/cover; box-shadow: inset 0 0 0 3px #362c21; }
 .quest-board .quest-sign { text-align: center; background: var(--wood); color: #f5d69c; border: 3px solid #b48348; box-shadow: inset 0 0 0 2px #3c291d, 4px 5px #1a2a1b88; padding: 14px 25px 16px; min-width: 280px; }
 .quest-board .quest-sign h1 { font: 28px/1.5 var(--pixel); color: inherit; text-shadow: 3px 3px #32251c; margin: 10px 0 6px; }
-.quest-board .quest-sign span, .quest-board .quest-sign p { font: 12px/1.5 var(--sign); color: #e8c995; letter-spacing: .1em; }
-.quest-board .quest-banner > a { align-self: end; color: #fff0c8; font: 13px/1.8 var(--sign); padding: 9px 12px; background: #153126dd; text-underline-offset: 4px; }
-.quest-board button { background: #d7ba7f; color: var(--ink); font: 12px/1.5 var(--sign); border: 2px solid #7e5931; border-radius: 0; box-shadow: inset 2px 2px #f7e0a9,inset -2px -2px #b38b50,2px 3px #392b1d55; padding: 9px 12px; min-height: 38px; }
+.quest-board .quest-sign span, .quest-board .quest-sign p { font: var(--text-small)/1.5 var(--sign); color: #e8c995; letter-spacing: .1em; }
+.quest-board .quest-banner > a { align-self: end; color: #fff0c8; font: var(--text-small)/1.8 var(--sign); padding: 9px 12px; background: #153126dd; text-underline-offset: 4px; }
+.quest-board button { background: #d7ba7f; color: var(--ink); font: var(--text-small)/1.5 var(--sign); border: 2px solid #7e5931; border-radius: 0; box-shadow: inset 2px 2px #f7e0a9,inset -2px -2px #b38b50,2px 3px #392b1d55; padding: 9px 12px; min-height: 38px; }
 .quest-board button:hover { background: #e7cb90; }
 .quest-board button[aria-pressed=true] { background: #387665; color: #fff2c8; border-color: #214f45; box-shadow: inset 2px 2px #83ad83,inset -2px -2px #225348,2px 3px #392b1d55; }
-.quest-board select { width: 100%; padding: 9px 30px 9px 11px; min-height: 43px; color: var(--ink); font: 13px/1.6 var(--body); border: 2px solid #9b7445; background-color: #f5e3b9; box-shadow: inset 2px 2px #b79a6a; border-radius: 0; appearance: none; background-image: linear-gradient(45deg,transparent 50%,#614a30 50%),linear-gradient(135deg,#614a30 50%,transparent 50%); background-position: calc(100% - 18px) 19px,calc(100% - 12px) 19px; background-size: 6px 6px; background-repeat: no-repeat; }
+.quest-board select { width: 100%; padding: 9px 30px 9px 11px; min-height: 43px; color: var(--ink); font: var(--text-ui)/1.6 var(--body); border: 2px solid #9b7445; background-color: #f5e3b9; box-shadow: inset 2px 2px #b79a6a; border-radius: 0; appearance: none; background-image: linear-gradient(45deg,transparent 50%,#614a30 50%),linear-gradient(135deg,#614a30 50%,transparent 50%); background-position: calc(100% - 18px) 19px,calc(100% - 12px) 19px; background-size: 6px 6px; background-repeat: no-repeat; }
 .quest-board .quest-controls { display: grid; grid-template-columns: minmax(0,1.6fr) minmax(0,1fr); align-items: center; gap: 28px; padding: 18px 24px; background: var(--paper); border-bottom: 2px solid var(--quest-line); }
 .quest-board .quest-versions { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: 12px; align-items: end; min-width: 0; }
-.quest-board .quest-versions label { font: 12px/1.5 var(--sign); min-width: 0; }
+.quest-board .quest-versions label { font: var(--text-small)/1.5 var(--sign); min-width: 0; }
 .quest-board .quest-versions select { margin-top: 7px; }
 .quest-board .quest-versions > button { height: 43px; }
 .quest-board .quest-stats { display: flex; justify-content: flex-end; gap: 20px; min-width: 0; }
 .quest-board .quest-stats > div { display: flex; flex-direction: column-reverse; min-width: 0; }
 .quest-board .quest-stats dd { margin: 0; font: 19px/1.5 var(--sign); white-space: nowrap; color: #4e5d35; }
-.quest-board .quest-stats dt { font: 12px/1.6 var(--body); color: #594326; }
-.quest-board .quest-context { font-size: 13px; padding: 13px 24px; background: #e6c894; border-bottom: 3px solid var(--quest-line); }
+.quest-board .quest-stats dt { font: var(--text-small)/1.6 var(--body); color: #594326; }
+.quest-board .quest-context { font-size: var(--text-ui); padding: 13px 24px; background: #e6c894; border-bottom: 3px solid var(--quest-line); }
 .quest-board .quest-layout { display: grid; grid-template-columns: 385px minmax(0,1fr); gap: 22px; padding: 22px; align-items: start; }
 .quest-board .quest-notice-board { min-width: 0; padding: 13px; background: repeating-linear-gradient(0deg,#af814c 0 39px,#9c703f 39px 43px); border: 4px solid #50351f; box-shadow: inset 0 0 0 3px #e0ab5f,4px 6px #38261955; }
 .quest-board .quest-ribbon { display: flex; align-items: center; gap: 10px; padding: 11px 13px; color: #fff0b8; background: #476b3f; border: 2px solid #9ba75f; box-shadow: inset 0 0 0 2px #2d4e31,2px 3px #4a301e77; }
@@ -52,9 +52,9 @@
 .quest-board .quest-ribbon strong { font: 17px/1.5 var(--sign); flex: 1; }
 .quest-board .quest-ribbon > span { font: 17px var(--sign); color: #ffdc7b; background: #294e31; border: 1px solid #b5bb70; padding: 4px 7px; }
 .quest-board .quest-categories { display: flex; gap: 6px; flex-wrap: wrap; padding: 15px 0; }
-.quest-board .quest-notice-help { padding: 12px 2px 0; font-size: 12px; line-height: 1.7; color: #2e2016; }
-.quest-board .quest-categories button { font-size: 12px; padding: 6px 8px; min-height: 34px; }
-.quest-board .quest-categories button span { font: 12px var(--body); margin-left: 7px; }
+.quest-board .quest-notice-help { padding: 12px 2px 0; font-size: var(--text-small); line-height: 1.7; color: #2e2016; }
+.quest-board .quest-categories button { font-size: var(--text-small); padding: 6px 8px; min-height: 34px; }
+.quest-board .quest-categories button span { font: var(--text-small) var(--body); margin-left: 7px; }
 .quest-board .quest-notices { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 17px 14px; padding: 11px 8px 18px; max-height: 760px; overflow: auto; align-content: start; }
 .quest-board .tone-teal { --notice-color:#176d61; --notice-deep:#155b53; --notice-light:#a5ceaa; --notice-paper:#f5dfad; --notice-ink:#fff1c5; }
 .quest-board .tone-blue { --notice-color:#34658e; --notice-deep:#2c526f; --notice-light:#a5c5c2; --notice-paper:#f3dfb0; --notice-ink:#fff0c5; }
@@ -79,17 +79,17 @@
 .quest-board .quest-notice[aria-pressed=true] { color: #483321; background: var(--notice-paper); border-color: var(--notice-deep); box-shadow: 0 0 0 2px #ffe38a,4px 6px #4b301e88,inset 0 -4px var(--notice-light); transform: rotate(0); }
 .quest-board .quest-pin { position: absolute; width: 12px; height: 12px; left: calc(50% - 6px); top: -7px; background: #eaab44; border: 2px solid #7e482b; box-shadow: inset 2px 2px #ffe39a,2px 3px #48332188; z-index: 1; }
 .quest-board .quest-notice:nth-child(3n) .quest-pin { background: #4aab91; border-color: #265f4d; box-shadow: inset 2px 2px #a1d2ac,2px 3px #48332188; }
-.quest-board .quest-notice-top { display: flex; justify-content: space-between; gap: 8px; background: var(--notice-color); color: var(--notice-ink); padding: 10px 9px 9px; border-bottom: 2px solid var(--notice-deep); font: 12px/1.5 var(--sign); overflow-wrap: anywhere; }
+.quest-board .quest-notice-top { display: flex; justify-content: space-between; gap: 8px; background: var(--notice-color); color: var(--notice-ink); padding: 10px 9px 9px; border-bottom: 2px solid var(--notice-deep); font: var(--text-small)/1.5 var(--sign); overflow-wrap: anywhere; }
 .quest-board .quest-notice-top > span:first-child { min-width: 0; }
 .quest-board .quest-notice-top > span:last-child { flex-shrink: 0; white-space: nowrap; }
 .quest-board .quest-notice-art { display: grid; place-items: center; margin: 12px auto 4px; width: 80px; height: 76px; background: radial-gradient(ellipse,var(--notice-light) 0 49%,transparent 50%); }
 .quest-board .quest-notice-art .quest-art { width: 72px; height: 72px; }
 .quest-board .system-notice .quest-notice-art { width: 120px; height: 112px; }
 .quest-board .system-notice .quest-notice-art .quest-art { width: 112px; height: 112px; }
-.quest-board .quest-notice-name { font: 600 14px/1.6 var(--body); overflow-wrap: anywhere; flex: 1; padding: 6px 10px 12px; }
-.quest-board .quest-notice-source { padding: 4px 9px; font: 12px/1.5 var(--body); color: #49351f; overflow-wrap: anywhere; }
+.quest-board .quest-notice-name { font: 600 var(--text-ui)/1.6 var(--body); overflow-wrap: anywhere; flex: 1; padding: 6px 10px 12px; }
+.quest-board .quest-notice-source { padding: 4px 9px; font: var(--text-small)/1.5 var(--body); color: #49351f; overflow-wrap: anywhere; }
 .quest-board .quest-notice-source:empty { display: none; }
-.quest-board .quest-source-label { padding: 0 0 18px; font-size: 14px; overflow-wrap: anywhere; }
+.quest-board .quest-source-label { padding: 0 0 18px; font-size: var(--text-ui); overflow-wrap: anywhere; }
 .quest-board .quest-source-label summary { cursor: pointer; min-height: 24px; }
 .quest-board .quest-source-label ul { max-height: 240px; overflow: auto; padding-left: 24px; }
 :is(html:has(.quest-board),.quest-board :is(.quest-notices,.quest-technical pre,.quest-source-label ul)) { scrollbar-color: var(--scroll-thumb) var(--scroll-track); scrollbar-gutter: stable; }
@@ -101,7 +101,7 @@
   :is(html:has(.quest-board),.quest-board :is(.quest-notices,.quest-technical pre,.quest-source-label ul))::-webkit-scrollbar-thumb:hover { background: #ffe098; }
   :is(html:has(.quest-board),.quest-board :is(.quest-notices,.quest-technical pre,.quest-source-label ul))::-webkit-scrollbar-corner { background: var(--scroll-track); }
 }
-.quest-board .quest-notice-bottom { display: flex; justify-content: space-between; gap: 5px; border-top: 1px dashed #b58b4e; margin: 0 9px; padding: 9px 0 11px; font: 12px/1.5 var(--sign); color: var(--notice-deep); }
+.quest-board .quest-notice-bottom { display: flex; justify-content: space-between; gap: 5px; border-top: 1px dashed #b58b4e; margin: 0 9px; padding: 9px 0 11px; font: var(--text-small)/1.5 var(--sign); color: var(--notice-deep); }
 .quest-board .quest-notice-bottom span:last-child { text-decoration: underline; text-underline-offset: 3px; }
 .quest-board .quest-detail { min-width: 0; background: var(--paper); padding: 16px 19px 20px; border: 4px solid #4d3422; box-shadow: inset 0 0 0 2px #bd955b,4px 5px #3c2d1d66; }
 .quest-board .quest-selected { display: flex; align-items: center; gap: 19px; padding: 17px 20px; margin-bottom: 20px; border: 3px solid var(--notice-deep); background: var(--notice-color); color: var(--notice-ink); box-shadow: inset 0 0 0 2px #ffffff25,3px 4px #50351f44; }
@@ -110,26 +110,26 @@
 .quest-board .quest-selected-art .quest-art { width: 79px; height: 79px; }
 .quest-board .system-quest .quest-selected-art { width: 148px; height: 148px; }
 .quest-board .system-quest .quest-selected-art .quest-art { width: 134px; height: 134px; }
-.quest-board .quest-selected p, .quest-board .quest-selected span { font: 12px/1.6 var(--sign); color: inherit; }
+.quest-board .quest-selected p, .quest-board .quest-selected span { font: var(--text-small)/1.6 var(--sign); color: inherit; }
 .quest-board .quest-selected h2 { font: 24px/1.4 var(--sign); color: inherit; text-shadow: 2px 2px var(--notice-deep); margin: 6px 0; overflow-wrap: anywhere; }
 .quest-board .quest-diff { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
 .quest-board .quest-side { min-width: 0; border: 2px solid #a67a3c; background: #f4e3b6; box-shadow: inset 2px 2px #fff2cc,3px 4px #85623833; }
 .quest-board .quest-side > header { display: flex; align-items: center; gap: 13px; padding: 14px 16px; background: #e3ad65; color: #763522; border-bottom: 2px solid #bb8444; font: 17px/1.4 var(--sign); }
 .quest-board .quest-side.plus > header { background: #acc77e; color: #294f2d; border-color: #789b59; }
 .quest-board .quest-side > header b { font: 34px/1 var(--sign); }
-.quest-board .quest-side small { display: block; font: 12px/1.6 var(--body); color: #594326; margin-top: 5px; }
+.quest-board .quest-side small { display: block; font: var(--text-small)/1.6 var(--body); color: #594326; margin-top: 5px; }
 .quest-board .quest-explanation { padding: 20px; font: 16px/1.85 var(--body); overflow-wrap: anywhere; }
 .quest-board .quest-pagination { display: flex; gap: 12px; align-items: center; padding-top: 22px; }
-.quest-board .quest-pagination > span { font-size: 13px; }
+.quest-board .quest-pagination > span { font-size: var(--text-ui); }
 .quest-board .quest-technical { margin-top: 24px; border-top: 1px dashed #a67a3c; padding-top: 14px; }
-.quest-board .quest-technical summary { cursor: pointer; min-height: 38px; font-size: 14px; padding: 5px 0; }
-.quest-board .quest-technical-content { font-size: 14px; }
-.quest-board .quest-technical h3 { font: 14px/1.8 var(--body); overflow-wrap: anywhere; padding-top: 20px; }
+.quest-board .quest-technical summary { cursor: pointer; min-height: 38px; font-size: var(--text-ui); padding: 5px 0; }
+.quest-board .quest-technical-content { font-size: var(--text-ui); }
+.quest-board .quest-technical h3 { font: var(--text-ui)/1.8 var(--body); overflow-wrap: anywhere; padding-top: 20px; }
 .quest-board .quest-technical h4 { font: 16px/1.6 var(--sign); margin: 16px 0 9px; overflow-wrap: anywhere; }
-.quest-board .quest-technical pre { margin: 0; padding: 16px; max-height: 450px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font: 13px/1.8 var(--body); }
+.quest-board .quest-technical pre { margin: 0; padding: 16px; max-height: 450px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font: var(--text-ui)/1.8 var(--mono); }
 .quest-board .quest-empty { padding: 20px; }
 .quest-board .quest-empty h2 { font: 24px/1.5 var(--sign); }
-.quest-board .quest-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 15px; padding: 0 24px 20px; color: #fff0c8; font-size: 12px; }
+.quest-board .quest-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 15px; padding: 0 24px 20px; color: #fff0c8; font-size: var(--text-small); }
 @container (max-width:1150px) {
   .quest-board .quest-controls { grid-template-columns: 1fr; gap: 18px; }
   .quest-board .quest-stats { justify-content: start; }
@@ -155,7 +155,7 @@
   .quest-board .quest-banner { flex-direction: column; gap: 12px; padding: 15px; border-width: 7px; }
   .quest-board .quest-sign { min-width: 0; width: 100%; padding: 11px 12px; }
   .quest-board .quest-sign h1 { font-size: 23px; }
-  .quest-board .quest-banner > a { align-self: center; font-size: 12px; }
+  .quest-board .quest-banner > a { align-self: center; font-size: var(--text-small); }
   .quest-board .quest-controls { padding: 16px; }
   .quest-board .quest-versions { grid-template-columns: minmax(0,1fr); gap: 10px; }
   .quest-board .quest-versions > button { order: 3; width: fit-content; min-height: 38px; }
