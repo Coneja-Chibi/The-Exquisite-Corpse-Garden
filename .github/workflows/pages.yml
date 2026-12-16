@@ -1,0 +1,54 @@
+name: Publish the garden
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/configure-pages@v5
+      - name: Copy preset downloads into the static site
+        run: |
+          site="$RUNNER_TEMP/garden"
+          cp -R Website "$site"
+          mkdir -p "$site/downloads/archive"
+          cp 'Current Versions/SillyTavern Preset.json' "$site/downloads/egregore.json"
+          cp 'Current Versions/SillyTavern Regex.json' "$site/downloads/egregore-regex.json"
+          cp 'Current Versions/SillyTavern Quick Replies.json' "$site/downloads/egregore-st-quick-replies.json"
+          cp 'Current Versions/RoleCall Preset.json' "$site/downloads/egregore-rc.json"
+          cp 'Current Versions/RoleCall Regex.json' "$site/downloads/egregore-rc-regex.json"
+
+          for platform in SillyTavern RoleCall; do
+            case "$platform" in
+              SillyTavern) edition=st ;;
+              RoleCall) edition=rc ;;
+            esac
+            for file in "Past Versions/$platform/"*.json; do
+              name=${file##*/}
+              plot=${name% - *}
+              plot=${plot#Plot }
+              kind=${name##* - }
+              archive="$site/downloads/archive/plot-${plot//./-}-$edition"
+              mkdir -p "$archive"
+              cp "$file" "$archive/${kind,,}"
+            done
+          done
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/garden
+      - id: deployment
+        uses: actions/deploy-pages@v4

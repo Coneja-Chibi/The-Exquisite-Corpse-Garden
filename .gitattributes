@@ -1,1 +1,2 @@
-docs/downloads/** -text
+"Current Versions/**" -text
+"Past Versions/**/*.json" -text

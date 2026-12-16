@@ -1,7 +1,0 @@
-import { escapeHtml as h } from "../domain/html.js?v=46163b74f096b0a5";
-import { frontendLinks } from "./frontend-links.js?v=46163b74f096b0a5";
-import { tokenizers } from "../domain/tokenizers.js?v=46163b74f096b0a5";
-
-export function growingNotes(preset, tokenizer = tokenizers[0].id) {
-  return `<article class="panel growing-notes"><h3>Your preset at a glance</h3><section class="token-estimate"><h4>Selected prompt size</h4><label for="prompt-tokenizer">Count with</label><select id="prompt-tokenizer" data-tokenizer>${tokenizers.map(item => `<option value="${item.id}" ${item.id === tokenizer ? "selected" : ""}>${h(item.label)}</option>`).join("")}</select><p class="token-estimate-value" data-token-estimate role="status">Loading counts...</p><p class="fine">Stored counts from the selected reference tokenizer. Custom macro combinations can vary slightly when text is joined and are marked “About.” Character, lore and chat are not included.</p></section><p>${h(preset.notes)}</p><dl><div><dt>Temperature</dt><dd>${preset.settings.temperature}</dd></div><div><dt>Top P</dt><dd>${preset.settings.topP}</dd></div><div><dt>Maximum output setting</dt><dd>${preset.settings.maxOutput}</dd></div></dl>${frontendLinks()}<details><summary>Verify your downloads</summary><p>SHA-256 hashes of the source files:</p><label>Preset</label><code>${h(preset.downloads.preset.sha256)}</code><label>Display regex</label><code>${h(preset.downloads.regex.sha256)}</code></details><a href="#/guide">Open the growing guide and FAQ</a></article>`;
-}
