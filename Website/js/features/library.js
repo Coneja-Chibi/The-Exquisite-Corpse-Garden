@@ -3,7 +3,7 @@ import { originalBlocks } from "../components/original-blocks.js?v=24cf2a5f94c99
 import { loadCustomization } from "./customization-source.js?v=24cf2a5f94c9998c";
 import { resolvedPreview } from "../components/resolved-preview.js?v=24cf2a5f94c9998c";
 import { escapeHtml as h } from '../domain/html.js?v=24cf2a5f94c9998c';
-import { ingredientList, ingredientDetail } from '../components/packet.js?v=24cf2a5f94c9998c';
+import { ingredientList, ingredientDetail } from '../components/packet.js?v=13115ac4cdf2c38f';
 import { frontends } from '../domain/frontends.js?v=24cf2a5f94c9998c';
 
 export function createLibrary(root, preset, { signal, modal, customization }) {

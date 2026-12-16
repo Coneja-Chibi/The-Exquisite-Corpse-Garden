@@ -1,5 +1,5 @@
 import { loadCustomization } from "./customization-source.js?v=24cf2a5f94c9998c";
-import { customizerView } from "../components/customizer.js?v=24cf2a5f94c9998c";
+import { customizerView } from "../components/customizer.js?v=13115ac4cdf2c38f";
 import { boardDisplay } from "../domain/board.js?v=24cf2a5f94c9998c";
 import { frontends } from "../domain/frontends.js?v=24cf2a5f94c9998c";
 
@@ -8,40 +8,40 @@ export function mountPacketEditions(root, preset, states, signal, onChange, moda
   const drawers = new Map(preset.editions.map(edition => {
     const frontend = frontends.find(item => item.id === edition.id);
     const drawer = root.querySelector(`#packet-${edition.id}`);
+    const panel = root.querySelector("#customize-" + edition.id);
     const state = states.get(edition.id);
     const sync = () => {
       const display = boardDisplay(preset, state.model ? id => state.model.selected(id) : undefined);
       root.querySelector(".mix-status").textContent = display.names.join(" + ") || "Choose three minds in the Board section.";
       root.querySelector(".disposition-status").textContent = display.dispositionName;
     };
-    if (edition.sourceUrl) mountCustomizer(drawer, {...edition, name: preset.name}, frontend, state, signal, () => {
+    const start = panel && mountCustomizer(panel, {...edition, name: preset.name}, frontend, state, signal, () => {
       if (!drawer.hidden) sync();
       if (edition.id === preset.edition) onChange();
     }, modal);
-    return [edition.id, {drawer, sync}];
+    return [edition.id, {drawer, panel, start, sync}];
   }));
   for (const button of buttons) button.addEventListener("click", () => {
-    const willOpen = button.getAttribute("aria-expanded") === "false";
     for (const item of buttons) {
-      const open = item === button && willOpen;
+      const open = item === button;
       item.setAttribute("aria-expanded", String(open));
       const target = drawers.get(item.dataset.editionToggle);
       if (!target) continue;
       target.drawer.hidden = !open;
-      if (open) target.sync();
+      if (target.panel) target.panel.hidden = !open;
+      if (open) {
+        target.sync();
+        target.start?.();
+      }
     }
-    if (!willOpen) drawers.get(preset.edition)?.sync();
   }, { signal });
 }
 
-function mountCustomizer(root, preset, frontend, state, signal, onChange, modal) {
-  const panel = root.querySelector("[data-customizer]");
+function mountCustomizer(panel, preset, frontend, state, signal, onChange, modal) {
   const revision = (state.revision = (state.revision || 0) + 1);
   const current = () => !signal.aborted && state.revision === revision;
   let loading = false;
   const draw = () => {
-    panel.dataset.active = state.active ? "true" : "false";
-    panel.hidden = !state.active;
     panel.innerHTML = customizerView(state, frontend);
     onChange();
   };
@@ -51,10 +51,16 @@ function mountCustomizer(root, preset, frontend, state, signal, onChange, modal)
       ?.focus({ preventScroll: true });
     panel.scrollIntoView({ block: "start", behavior: "instant" });
   };
-  if (state.active) draw();
+  const redrawAfterLoad = () => {
+    const restoreFocus = !panel.hidden && panel.contains(document.activeElement);
+    draw();
+    if (restoreFocus) focusStep();
+  };
   async function start() {
-    if (loading) return;
-    state.active = true;
+    if (loading) {
+      focusStep();
+      return;
+    }
     state.error = null;
     if (state.model) {
       draw();
@@ -63,21 +69,21 @@ function mountCustomizer(root, preset, frontend, state, signal, onChange, modal)
     }
     loading = true;
     draw();
+    focusStep();
     try {
       await loadCustomization(preset, state, signal);
       if (!current()) return;
-      draw();
-      if (!root.hidden) focusStep();
+      redrawAfterLoad();
     } catch (error) {
       if (current()) {
         state.error = error.message;
-        draw();
+        redrawAfterLoad();
       }
     } finally {
       loading = false;
     }
   }
-  root.addEventListener(
+  panel.addEventListener(
     "click",
     (event) => {
       if (event.target.closest("[data-start-customizer]")) {
@@ -137,7 +143,7 @@ function mountCustomizer(root, preset, frontend, state, signal, onChange, modal)
     },
     { signal },
   );
-  root.addEventListener(
+  panel.addEventListener(
     "change",
     (event) => {
       if (!state.model) return;
@@ -165,4 +171,5 @@ function mountCustomizer(root, preset, frontend, state, signal, onChange, modal)
     },
     { signal },
   );
+  return start;
 }

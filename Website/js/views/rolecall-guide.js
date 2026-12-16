@@ -1,5 +1,5 @@
 import { escapeHtml as h } from '../domain/html.js?v=24cf2a5f94c9998c';
-import { downloads } from '../components/packet.js?v=24cf2a5f94c9998c';
+import { downloads } from '../components/packet.js?v=13115ac4cdf2c38f';
 import { guideEditionLinks } from '../components/frontend-links.js?v=24cf2a5f94c9998c';
 
 export default preset=>`<div class="guide-page"><section class="guide-hero"><p class="eyebrow">THE POTTING SHED / ROLECALL EDITION</p><h1 id="page-title" tabindex="-1">RoleCall<br>quick start.</h1><p>${h(preset.name)} for RoleCall keeps notes about your story between replies. Here’s how to get it running and check what it remembers.</p>${guideEditionLinks('rc')}</section><div class="reading-layout"><aside class="guide-index panel"><p class="section-label">IN THIS GUIDE</p><a href="#rc-import" data-jump="rc-import">01 / Get started</a><a href="#rc-memory" data-jump="rc-memory">02 / What it remembers</a><a href="#rc-display" data-jump="rc-display">03 / What you’ll see</a><a href="#rc-macros" data-jump="rc-macros">04 / Check or change a note</a><a href="#rc-history" data-jump="rc-history">05 / Alternate replies</a><a href="#rc-references" data-jump="rc-references">More help</a></aside><div class="guide-steps">

@@ -3,7 +3,7 @@ import { optionCard } from "./option-card.js?v=24cf2a5f94c9998c";
 
 export function customizerView(state, frontend) {
   if (!state.model)
-    return `<h2>Preparing ${h(frontend.name)} packet</h2><p>${h(state.error || "Loading the original preset and its categories…")}</p>${state.error ? '<button class="pixel-button" data-start-customizer>Try again</button>' : ""}`;
+    return `<h2 tabindex="-1" data-customizer-step-title>Preparing ${h(frontend.name)} packet</h2><p role="status">${h(state.error || "Loading the original preset and its categories…")}</p>${state.error ? '<button class="pixel-button" data-start-customizer>Try again</button>' : ""}`;
   const model = state.model,
     review = state.index === model.steps.length,
     step = model.steps[state.index];

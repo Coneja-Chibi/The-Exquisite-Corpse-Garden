@@ -41,6 +41,10 @@
   padding: 20px;
   container-type: inline-size;
 }
+#edition-picker-title {
+  font-size: 12px;
+  margin: 16px 0 12px;
+}
 .edition-picker {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -57,10 +61,10 @@
 .edition-button[aria-expanded="true"] { background: var(--sage); }
 .edition-button img { object-fit: contain; }
 .edition-packet { margin-top: 14px; }
-.edition-packet [data-customizer] {
-  border: 2px solid var(--line);
-  margin-top: 14px;
-  padding: 14px;
+.edition-customizer {
+  margin-bottom: 20px;
+  padding: clamp(14px, 3vw, 30px);
+  scroll-margin-top: 16px;
 }
 .rolecall-feature {
   margin: 0 var(--space) 36px;
@@ -354,7 +358,7 @@
     padding: 28px 20px;
   }
   .plant-ingredient-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .plant-ingredient-grid .ingredient-detail {
     position: static;
