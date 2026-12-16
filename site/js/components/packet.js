@@ -29,7 +29,7 @@ export function downloads(preset, { compact = false, customize = false, onlyEdit
   }).join('')}</div>`;
 }
 export function editionPackets(preset) {
-  return `<div class="edition-picker" role="group" aria-label="Choose your frontend">${frontends.map(frontend => `<button type="button" class="pixel-button edition-button" data-edition-toggle="${frontend.id}" aria-expanded="false" aria-controls="packet-${frontend.id}"><img src="${h(frontend.icon)}" alt="" width="32" height="32"><span>${h(frontend.name)}</span></button>`).join('')}</div>${frontends.map(frontend => `<div id="packet-${frontend.id}" class="edition-packet" data-packet-edition="${frontend.id}" hidden>${downloads(preset, {customize: true, onlyEdition: frontend.id})}<section data-customizer hidden></section></div>`).join('')}`;
+  return `<div class="edition-picker" role="group" aria-label="Choose your frontend">${frontends.map(frontend => `<button type="button" class="pixel-button edition-button" data-edition-toggle="${frontend.id}" aria-expanded="false" aria-controls="packet-${frontend.id}"><img src="${h(frontend.logo)}" alt="" width="32" height="32"><span>${h(frontend.name)}</span></button>`).join('')}</div>${frontends.map(frontend => `<div id="packet-${frontend.id}" class="edition-packet" data-packet-edition="${frontend.id}" hidden>${downloads(preset, {customize: true, onlyEdition: frontend.id})}<section data-customizer hidden></section></div>`).join('')}`;
 }
 const ingredientBadges = (ingredient) => (ingredient.badges || [])
   .map(badge => `<span class="ingredient-badge" data-tone="${h(badge.tone)}">${h(badge.label)}</span>`).join("");
