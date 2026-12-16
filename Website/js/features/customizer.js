@@ -1,6 +1,5 @@
 import { loadCustomization } from "./customization-source.js?v=24cf2a5f94c9998c";
 import { customizerView } from "../components/customizer.js?v=13115ac4cdf2c38f";
-import { boardDisplay } from "../domain/board.js?v=24cf2a5f94c9998c";
 import { frontends } from "../domain/frontends.js?v=24cf2a5f94c9998c";
 
 export function mountPacketEditions(root, preset, states, signal, onChange, modal) {
@@ -10,16 +9,10 @@ export function mountPacketEditions(root, preset, states, signal, onChange, moda
     const drawer = root.querySelector(`#packet-${edition.id}`);
     const panel = root.querySelector("#customize-" + edition.id);
     const state = states.get(edition.id);
-    const sync = () => {
-      const display = boardDisplay(preset, state.model ? id => state.model.selected(id) : undefined);
-      root.querySelector(".mix-status").textContent = display.names.join(" + ") || "Choose three minds in the Board section.";
-      root.querySelector(".disposition-status").textContent = display.dispositionName;
-    };
     const start = panel && mountCustomizer(panel, {...edition, name: preset.name}, frontend, state, signal, () => {
-      if (!drawer.hidden) sync();
       if (edition.id === preset.edition) onChange();
     }, modal);
-    return [edition.id, {drawer, panel, start, sync}];
+    return [edition.id, {drawer, panel, start}];
   }));
   for (const button of buttons) button.addEventListener("click", () => {
     for (const item of buttons) {
@@ -29,10 +22,7 @@ export function mountPacketEditions(root, preset, states, signal, onChange, moda
       if (!target) continue;
       target.drawer.hidden = !open;
       if (target.panel) target.panel.hidden = !open;
-      if (open) {
-        target.sync();
-        target.start?.();
-      }
+      if (open) target.start?.();
     }
   }, { signal });
 }

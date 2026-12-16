@@ -18,18 +18,3 @@ export function restoreMinds(value, allowed, fallback) {
     ? value
     : fallback;
 }
-export function boardDisplay(
-  preset,
-  selected = (id) =>
-    [...preset.personalities, ...preset.dispositions].some(
-      (option) => option.id === id && option.enabled,
-    ),
-) {
-  return {
-    names: preset.personalities
-      .filter((option) => selected(option.id))
-      .map((option) => option.name),
-    dispositionName:
-      preset.dispositions.find((option) => selected(option.id))?.name || "",
-  };
-}

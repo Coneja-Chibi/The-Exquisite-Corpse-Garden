@@ -2,12 +2,11 @@ import { parseRoute } from "./domain/router.js?v=24cf2a5f94c9998c";
 import { assetUrl } from './asset-url.js?v=24cf2a5f94c9998c';
 import { header, footer, noticeMarkup } from "./components/shell.js?v=24cf2a5f94c9998c";
 import garden from "./views/garden.js?v=24cf2a5f94c9998c";
-import greenhouse from "./views/greenhouse.js?v=13115ac4cdf2c38f";
+import greenhouse from "./views/greenhouse.js?v=a3bd1e2f516cfd1c";
 import guide from "./views/guide.js?v=13115ac4cdf2c38f";
 import rolecallGuide from "./views/rolecall-guide.js?v=13115ac4cdf2c38f";
 import about from "./views/about.js?v=24cf2a5f94c9998c";
-import { mountPacketEditions } from "./features/customizer.js?v=13115ac4cdf2c38f";
-import { boardDisplay } from "./domain/board.js?v=24cf2a5f94c9998c";
+import { mountPacketEditions } from "./features/customizer.js?v=a3bd1e2f516cfd1c";
 import { createLibrary } from "./features/library.js?v=13115ac4cdf2c38f";
 import { createModal } from "./features/modal.js?v=24cf2a5f94c9998c";
 import { mountGreenhouse } from "./features/greenhouse.js?v=24cf2a5f94c9998c";
@@ -55,7 +54,7 @@ function render() {
     mountChangelog(main, preset, controller.signal);
   } else if (route.type === "plant") {
     if (!customizations.has(preset.id)) customizations.set(preset.id, new Map(preset.editions.map(edition => [edition.id, {}])));
-    main.innerHTML = greenhouse(preset, boardDisplay(preset));
+    main.innerHTML = greenhouse(preset);
     mountGreenhouse(main, controller.signal);
     const state = customizations.get(preset.id);
     const library = createLibrary(main, preset, {
