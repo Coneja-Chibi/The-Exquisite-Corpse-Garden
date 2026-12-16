@@ -3,13 +3,14 @@ import { customizerView } from "../components/customizer.js?v=13115ac4cdf2c38f";
 import { frontends } from "../domain/frontends.js?v=24cf2a5f94c9998c";
 
 export function mountPacketEditions(root, preset, states, signal, onChange, modal) {
+  const setup = root.querySelector(".platform-panel");
   const buttons = [...root.querySelectorAll("[data-edition-toggle]")];
   const drawers = new Map(preset.editions.map(edition => {
     const frontend = frontends.find(item => item.id === edition.id);
     const drawer = root.querySelector(`#packet-${edition.id}`);
     const panel = root.querySelector("#customize-" + edition.id);
     const state = states.get(edition.id);
-    const start = panel && mountCustomizer(panel, {...edition, name: preset.name}, frontend, state, signal, () => {
+    const start = panel && mountCustomizer(panel, setup, {...edition, name: preset.name}, frontend, state, signal, () => {
       if (edition.id === preset.edition) onChange();
     }, modal);
     return [edition.id, {drawer, panel, start}];
@@ -27,7 +28,7 @@ export function mountPacketEditions(root, preset, states, signal, onChange, moda
   }, { signal });
 }
 
-function mountCustomizer(panel, preset, frontend, state, signal, onChange, modal) {
+function mountCustomizer(panel, setup, preset, frontend, state, signal, onChange, modal) {
   const revision = (state.revision = (state.revision || 0) + 1);
   const current = () => !signal.aborted && state.revision === revision;
   let loading = false;
@@ -39,7 +40,7 @@ function mountCustomizer(panel, preset, frontend, state, signal, onChange, modal
     panel
       .querySelector("[data-customizer-step-title]")
       ?.focus({ preventScroll: true });
-    panel.scrollIntoView({ block: "start", behavior: "instant" });
+    setup.scrollIntoView({ block: "start", behavior: "instant" });
   };
   const redrawAfterLoad = () => {
     const restoreFocus = !panel.hidden && panel.contains(document.activeElement);

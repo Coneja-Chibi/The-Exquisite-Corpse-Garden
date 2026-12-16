@@ -1,7 +1,7 @@
 import { guideEditionLinks } from "../components/frontend-links.js?v=24cf2a5f94c9998c";
 import { guideScreenshot } from "../components/guide-screenshot.js?v=24cf2a5f94c9998c";
 import { sprite, escapeHtml as h } from "../domain/html.js?v=24cf2a5f94c9998c";
-import { downloads } from "../components/packet.js?v=13115ac4cdf2c38f";
+import { downloads } from "../components/packet.js?v=eda7bb73842c6e0a";
 
 const sections = [
   ['guide-download','Take a packet'], ['guide-import','Import the preset'],

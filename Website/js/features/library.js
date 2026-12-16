@@ -1,9 +1,10 @@
+import { assetUrl } from "../asset-url.js?v=eda7bb73842c6e0a";
 import { growingNotes } from "../components/growing-notes.js?v=24cf2a5f94c9998c";
 import { originalBlocks } from "../components/original-blocks.js?v=24cf2a5f94c9998c";
-import { loadCustomization } from "./customization-source.js?v=24cf2a5f94c9998c";
+import { loadCustomization } from "./customization-source.js?v=eda7bb73842c6e0a";
 import { resolvedPreview } from "../components/resolved-preview.js?v=24cf2a5f94c9998c";
 import { escapeHtml as h } from '../domain/html.js?v=24cf2a5f94c9998c';
-import { ingredientList, ingredientDetail } from '../components/packet.js?v=13115ac4cdf2c38f';
+import { ingredientList, ingredientDetail } from '../components/packet.js?v=eda7bb73842c6e0a';
 import { frontends } from '../domain/frontends.js?v=24cf2a5f94c9998c';
 
 export function createLibrary(root, preset, { signal, modal, customization }) {
@@ -28,7 +29,7 @@ export function createLibrary(root, preset, { signal, modal, customization }) {
   }
   function gallery() {
     const item = preset.gallery[galleryIndex];
-    panel.innerHTML = `<div class="gallery-layout"><aside class="panel"><p class="eyebrow">SILLYTAVERN DISPLAY EXAMPLES</p><h3>In the wild</h3><div class="gallery-choices">${preset.gallery.map((image, i) => `<button data-gallery="${i}" aria-pressed="${i === galleryIndex}">${h(image.title)}</button>`).join('')}</div><p class="fine">Fictional seed-shop scenes shown with the included display rules.</p></aside><figure class="panel gallery-figure"><figcaption>${h(item.title)}</figcaption><button data-enlarge="${galleryIndex}" aria-label="Enlarge ${h(item.title)}"><img src="${h(item.url)}" alt="${h(item.alt)}" loading="lazy" decoding="async"></button><span class="fine">Select the image to enlarge it.</span></figure></div>`;
+    panel.innerHTML = `<div class="gallery-layout"><aside class="panel"><p class="eyebrow">SILLYTAVERN DISPLAY EXAMPLES</p><h3>In the wild</h3><div class="gallery-choices">${preset.gallery.map((image, i) => `<button data-gallery="${i}" aria-pressed="${i === galleryIndex}">${h(image.title)}</button>`).join('')}</div><p class="fine">Fictional seed-shop scenes shown with the included display rules.</p></aside><figure class="panel gallery-figure"><figcaption>${h(item.title)}</figcaption><button data-enlarge="${galleryIndex}" aria-label="Enlarge ${h(item.title)}"><img src="${h(assetUrl(item.url))}" alt="${h(item.alt)}" loading="lazy" decoding="async"></button><span class="fine">Select the image to enlarge it.</span></figure></div>`;
   }
   function showPrompts() {
     const { html, count } = originalBlocks(prompts, query);
@@ -135,7 +136,10 @@ export function createLibrary(root, preset, { signal, modal, customization }) {
         panel.querySelector(`[data-gallery="${galleryIndex}"]`).focus();
       }
       const zoom = event.target.closest('[data-enlarge]');
-      if (zoom) modal.image(preset.gallery[Number(zoom.dataset.enlarge)]);
+      if (zoom) {
+        const item = preset.gallery[Number(zoom.dataset.enlarge)];
+        modal.image({...item, url: assetUrl(item.url)});
+      }
 
       if (event.target.closest('[data-library-retry]')) source();
     },

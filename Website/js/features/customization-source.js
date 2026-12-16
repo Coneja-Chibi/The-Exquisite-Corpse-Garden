@@ -1,9 +1,9 @@
-import { assetUrl } from '../asset-url.js?v=24cf2a5f94c9998c';
+import { assetUrl } from '../asset-url.js?v=eda7bb73842c6e0a';
 import { createCustomization } from "../domain/customization.js?v=24cf2a5f94c9998c";
 
 const MAX_BYTES = 2 * 1024 * 1024;
 async function readFile(url, signal) {
-  const response = await fetch(assetUrl(url), { signal });
+  const response = await fetch(assetUrl(url), { cache: "no-cache", signal });
   if (
     !response.ok ||
     Number(response.headers.get("content-length")) > MAX_BYTES
