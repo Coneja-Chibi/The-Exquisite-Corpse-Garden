@@ -16,18 +16,18 @@ RoleCall uses its regex capture rules and Macros for this. SillyTavern uses the 
 
 - **Greek Chorus** tracks what nearby NPCs are doing, what’s on their minds, and whether you get their attention. A character can be **engaging** with you, **noticing** you without joining in, or responding as part of their **routine**. There are a bunch more, but my personal favorite is **snubbing** you. It’s so cute, they’re making a point to ignore you. ❤️
 
-  ![Greek Chorus attention ledger for Mara and Ivo in the fictional seed-shop scene](Egregore/gallery/missing-seed-attention.png)
+  ![Greek Chorus attention ledger for Mara and Ivo in the fictional seed-shop scene](docs/gallery/egregore/missing-seed-attention.png)
 
 - **NPC Objectives** give NPCs goals to pursue on and offscreen. An unfinished goal can carry into later scenes.
 - **Cooperation Weights** weigh whether an NPC will help with what’s being asked of them.
 - **Information Economy, Knowledge & Secrets** tracks who knows what and who holds which secrets. Secrets your character hasn’t learned are hidden in the player-facing assessment.
 - **Information Spread** tracks who learns a fact or hears a rumor. Characters can carry a mistaken version of what happened.
 
-  ![Knowledge and Secrets panel showing an undiscovered secret and Ivo’s false belief](Egregore/gallery/missing-seed-knowledge.png)
+  ![Knowledge and Secrets panel showing an undiscovered secret and Ivo’s false belief](docs/gallery/egregore/missing-seed-knowledge.png)
 
 - **Cognition** tracks what an NPC *might* believe and which explanation they adopt based on what they know, even if it’s wrong.
 
-  ![Cognition panel showing Ivo weighing two explanations using evidence and personal plausibility](Egregore/gallery/missing-seed-cognition.png)
+  ![Cognition panel showing Ivo weighing two explanations using evidence and personal plausibility](docs/gallery/egregore/missing-seed-cognition.png)
 
 - **Events & Claims** records what happened separately from what characters say happened. The record can keep the who, what, where, when, and how for later investigation. Your player-facing view shows the details your character has learned.
 - **World Adjudication & Attempt Outcome** checks what your character said they did against what’s possible in the world, then judges whether the attempt succeeded and how serious its consequences were. This one is my favorite.
@@ -51,4 +51,4 @@ Pick **SillyTavern** or **RoleCall** in the greenhouse. You can download the ori
 - **SillyTavern** ships with bundled display regex. Allow it on import and use the Deltas Quick Reply set for memory and the dashboard. The standalone regex is there for manual installs. [SillyTavern setup guide](https://coneja-chibi.github.io/The-Exquisite-Corpse-Garden/#/guide/st)
 - **RoleCall** uses a separate regex pack for memory and display. Import it alongside the preset, then use Macros to read or edit saved records. [RoleCall setup guide](https://coneja-chibi.github.io/The-Exquisite-Corpse-Garden/#/guide/rc)
 
-For local site development, see [DEVELOPMENT.txt](DEVELOPMENT.txt).
+[Current and past versions with release notes](Versions.md)

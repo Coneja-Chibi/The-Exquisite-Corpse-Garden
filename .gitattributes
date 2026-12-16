@@ -1,2 +1,1 @@
-editions/rc/*.json -text
-editions/st/*.json -text
+docs/downloads/** -text
